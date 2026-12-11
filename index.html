@@ -6,7 +6,7 @@
   <title>Noirflash — Đèn Chớp Theo Nhạc</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Inter -->
+  <!-- Google Font: Inter & Noto Sans (hỗ trợ đa ngôn ngữ CJK / Ả Rập / Việt / Latin) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,23 +26,20 @@
       overflow-x: hidden;
       scroll-behavior: smooth;
       background-color: #000000;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #f4f4f5;
     }
 
-    /* Khóa cuộn khi bật chế độ trình chiếu sạch */
     body.presentation-mode {
       overflow: hidden;
       height: 100vh;
     }
 
-    /* Ẩn con trỏ chuột khi ở chế độ trình chiếu sạch */
     body.cursor-hidden,
     body.cursor-hidden * {
       cursor: none !important;
     }
 
-    /* Canvas toàn màn hình */
     #lightCanvas {
       position: fixed;
       inset: 0;
@@ -52,7 +49,6 @@
       z-index: 1;
     }
 
-    /* Thanh trượt tùy chỉnh mượt mà */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -80,7 +76,6 @@
       transform: scale(1.18);
     }
 
-    /* Ô chọn màu tròn đẹp */
     input[type="color"] {
       -webkit-appearance: none;
       appearance: none;
@@ -103,7 +98,6 @@
       border-radius: 10px;
     }
 
-    /* Thanh cuộn tinh tế cho bảng điều khiển trên màn hình nhỏ */
     .custom-scroll::-webkit-scrollbar {
       width: 5px;
     }
@@ -115,7 +109,6 @@
       border-radius: 9999px;
     }
 
-    /* Hiệu ứng ẩn/hiện bảng điều khiển */
     #controlPanel,
     #scrollHintBtn,
     #aboutSection {
@@ -136,10 +129,10 @@
   <!-- Sân khấu ánh sáng toàn màn hình -->
   <canvas id="lightCanvas"></canvas>
 
-  <!-- Thông báo Toast (không dùng alert) -->
+  <!-- Thông báo Toast -->
   <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-md px-4"></div>
 
-  <!-- Phần 1: Sân khấu chính & Bảng điều khiển nổi dạng kính mờ -->
+  <!-- Phần 1: Sân khấu chính & Bảng điều khiển nổi -->
   <section
     id="stageOverlay"
     class="min-h-screen relative z-20 flex flex-col justify-end items-center px-3 pb-4 pt-10 pointer-events-none"
@@ -148,10 +141,10 @@
       id="controlPanel"
       class="pointer-events-auto w-full max-w-4xl rounded-2xl bg-zinc-950/80 backdrop-blur-xl border border-white/15 shadow-2xl p-4 sm:p-5"
     >
-      <!-- Header: Tiêu đề + Trạng thái + Nút tiện ích -->
+      <!-- Header: Tiêu đề + Trạng thái + Chọn ngôn ngữ + Nút tiện ích -->
       <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-white/10">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
+          <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
@@ -159,35 +152,60 @@
           <div>
             <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white">Noirflash</h1>
             <div class="flex items-center gap-2 text-xs text-zinc-400">
-              <span id="statusDot" class="inline-block w-2 h-2 rounded-full bg-zinc-500"></span>
+              <span id="statusDot" class="inline-block w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
               <span id="statusText">Chưa kết nối âm thanh</span>
             </div>
           </div>
         </div>
 
-        <!-- Nút toàn màn hình & Ẩn bảng -->
-        <div class="flex items-center gap-2">
+        <!-- Bộ chọn Ngôn ngữ + Toàn màn hình + Ẩn bảng -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex items-center">
+            <svg class="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+            </svg>
+            <select
+              id="langSelect"
+              aria-label="Language"
+              class="bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl pl-8 pr-2.5 py-2 text-xs font-medium text-white focus:outline-none focus:border-white/40 cursor-pointer transition"
+            >
+              <option value="vi" class="bg-zinc-900 text-white">🇻🇳 Tiếng Việt</option>
+              <option value="en" class="bg-zinc-900 text-white">🇺🇸 English</option>
+              <option value="zh" class="bg-zinc-900 text-white">🇨🇳 中文 (简体)</option>
+              <option value="zh-TW" class="bg-zinc-900 text-white">🇹🇼 中文 (繁體)</option>
+              <option value="ja" class="bg-zinc-900 text-white">🇯🇵 日本語</option>
+              <option value="ko" class="bg-zinc-900 text-white">🇰🇷 한국어</option>
+              <option value="es" class="bg-zinc-900 text-white">🇪🇸 Español</option>
+              <option value="fr" class="bg-zinc-900 text-white">🇫🇷 Français</option>
+              <option value="de" class="bg-zinc-900 text-white">🇩🇪 Deutsch</option>
+              <option value="pt" class="bg-zinc-900 text-white">🇧🇷 Português</option>
+              <option value="ru" class="bg-zinc-900 text-white">🇷🇺 Русский</option>
+              <option value="ar" class="bg-zinc-900 text-white">🇸🇦 العربية</option>
+              <option value="hi" class="bg-zinc-900 text-white">🇮🇳 हिन्दी</option>
+              <option value="th" class="bg-zinc-900 text-white">🇹🇭 ไทย</option>
+              <option value="id" class="bg-zinc-900 text-white">🇮🇩 Bahasa Indonesia</option>
+            </select>
+          </div>
+
           <button
             id="btnFullscreen"
-            title="Toàn màn hình (Phím F)"
             class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition text-xs font-medium text-white flex items-center gap-1.5 border border-white/10"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
             </svg>
-            <span class="hidden sm:inline">Toàn màn hình</span>
+            <span id="txtFullscreen" class="hidden sm:inline">Toàn màn hình</span>
             <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-black/40 text-zinc-300 border border-white/10">F</kbd>
           </button>
 
           <button
             id="btnHidePanel"
-            title="Ẩn bảng điều khiển (Phím H hoặc Space)"
             class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition text-xs font-medium text-white flex items-center gap-1.5 border border-white/10"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
             </svg>
-            <span>Ẩn bảng</span>
+            <span id="txtHidePanel">Ẩn bảng</span>
             <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-black/40 text-zinc-300 border border-white/10">H</kbd>
           </button>
         </div>
@@ -197,7 +215,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 py-4 border-b border-white/10">
         <!-- Chọn nguồn âm thanh -->
         <div class="lg:col-span-7 flex flex-col gap-2.5">
-          <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Nguồn âm thanh</span>
+          <span id="lblAudioSource" class="text-xs font-medium uppercase tracking-wider text-zinc-400">Nguồn âm thanh</span>
           <div class="flex flex-wrap gap-2">
             <button
               id="btnTabAudio"
@@ -206,7 +224,7 @@
               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              <span>Bắt nhạc từ Tab / Màn hình</span>
+              <span id="txtTabAudio">Bắt nhạc từ Tab / Màn hình</span>
             </button>
 
             <button
@@ -216,7 +234,7 @@
               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
               </svg>
-              <span>Micro / BlackHole</span>
+              <span id="txtMicAudio">Micro / BlackHole</span>
             </button>
 
             <button
@@ -224,13 +242,13 @@
               class="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.98] transition text-xs sm:text-sm font-medium text-white border border-white/10 flex items-center justify-center gap-2"
             >
               <span id="demoDot" class="w-2 h-2 rounded-full bg-emerald-400 hidden"></span>
-              <span>Chạy thử nhịp (Demo)</span>
+              <span id="txtDemoMode">Chạy thử nhịp (Demo)</span>
             </button>
           </div>
 
           <!-- Dropdown chọn thiết bị Micro / BlackHole -->
           <div id="deviceSelectWrap" class="hidden flex items-center gap-2 mt-0.5">
-            <label for="audioDeviceSelect" class="text-xs text-zinc-400 shrink-0">Thiết bị đầu vào:</label>
+            <label id="lblInputDevice" for="audioDeviceSelect" class="text-xs text-zinc-400 shrink-0">Thiết bị đầu vào:</label>
             <select
               id="audioDeviceSelect"
               class="flex-1 bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-white/40"
@@ -238,24 +256,21 @@
           </div>
         </div>
 
-        <!-- Thanh đo Bass trực tiếp + vạch Ngưỡng (kéo/click trực tiếp được) -->
+        <!-- Thanh đo Bass trực tiếp + vạch Ngưỡng -->
         <div class="lg:col-span-5 flex flex-col justify-between gap-2">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-medium uppercase tracking-wider text-zinc-400">Nhịp Bass thực tế</span>
-            <span class="text-zinc-300 font-mono"><span id="bassValueText">0</span>% / Ngưỡng <span id="thresholdBadge">45</span>%</span>
+            <span id="lblLiveBass" class="font-medium uppercase tracking-wider text-zinc-400">Nhịp Bass thực tế</span>
+            <span class="text-zinc-300 font-mono"><span id="bassValueText">0</span>% / <span id="lblThresholdShort">Ngưỡng</span> <span id="thresholdBadge">45</span>%</span>
           </div>
 
           <div
             id="bassMeterTrack"
-            title="Nhấn hoặc kéo để chỉnh nhanh ngưỡng đập Bass"
             class="relative h-8 rounded-xl bg-zinc-900 border border-white/15 overflow-hidden cursor-ew-resize"
           >
-            <!-- Thanh mức bass -->
             <div
               id="bassMeterFill"
               class="h-full w-0 bg-gradient-to-r from-emerald-500 via-amber-400 to-rose-500 transition-[width] duration-75"
             ></div>
-            <!-- Vạch ngưỡng Bass -->
             <div
               id="thresholdMarker"
               class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_8px_#fff] pointer-events-none"
@@ -263,7 +278,6 @@
             >
               <div class="w-2.5 h-2.5 rounded-full bg-white -translate-x-[4px] -translate-y-0.5 shadow"></div>
             </div>
-            <!-- Đèn báo kích hoạt chớp -->
             <div
               id="hitIndicator"
               class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-black/50 text-zinc-400 transition-colors"
@@ -272,7 +286,7 @@
             </div>
           </div>
 
-          <p class="text-[11px] text-zinc-400 leading-snug">
+          <p id="txtMeterTip" class="text-[11px] text-zinc-400 leading-snug">
             Mẹo: Kéo vạch trắng trên thanh đo sao cho chỉ khi tiếng trống/bass đập mạnh mới vượt qua vạch.
           </p>
         </div>
@@ -282,23 +296,23 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 py-4 border-b border-white/10">
         <!-- Kiểu chớp -->
         <div class="lg:col-span-5 flex flex-col gap-2.5">
-          <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Kiểu chớp đèn</span>
+          <span id="lblLightingStyle" class="text-xs font-medium uppercase tracking-wider text-zinc-400">Kiểu chớp đèn</span>
           <div class="grid grid-cols-2 gap-2" id="styleSelector">
             <button data-style="edges-lr" class="style-btn px-3 py-2.5 rounded-xl text-xs font-medium border transition text-left flex items-center gap-2">
               <span class="w-4 h-4 rounded border border-current flex justify-between p-0.5 shrink-0"><span class="w-1 h-full bg-current rounded-sm"></span><span class="w-1 h-full bg-current rounded-sm"></span></span>
-              <span>2 Viền trái - phải</span>
+              <span id="txtStyleLR">2 Viền trái - phải</span>
             </button>
             <button data-style="edges-tb" class="style-btn px-3 py-2.5 rounded-xl text-xs font-medium border transition text-left flex items-center gap-2">
               <span class="w-4 h-4 rounded border border-current flex flex-col justify-between p-0.5 shrink-0"><span class="w-full h-1 bg-current rounded-sm"></span><span class="w-full h-1 bg-current rounded-sm"></span></span>
-              <span>2 Viền trên - dưới</span>
+              <span id="txtStyleTB">2 Viền trên - dưới</span>
             </button>
             <button data-style="frame-4" class="style-btn px-3 py-2.5 rounded-xl text-xs font-medium border transition text-left flex items-center gap-2">
               <span class="w-4 h-4 rounded border-2 border-current shrink-0"></span>
-              <span>Khung 4 viền</span>
+              <span id="txtStyleFrame">Khung 4 viền</span>
             </button>
             <button data-style="fullscreen" class="style-btn px-3 py-2.5 rounded-xl text-xs font-medium border transition text-left flex items-center gap-2">
               <span class="w-4 h-4 rounded bg-current shrink-0"></span>
-              <span>Toàn màn hình</span>
+              <span id="txtStyleFull">Toàn màn hình</span>
             </button>
           </div>
         </div>
@@ -306,17 +320,15 @@
         <!-- Tùy chỉnh màu sắc -->
         <div class="lg:col-span-7 flex flex-col gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Tùy chỉnh màu sắc</span>
+            <span id="lblColorCustom" class="text-xs font-medium uppercase tracking-wider text-zinc-400">Tùy chỉnh màu sắc</span>
             <div class="flex items-center gap-4">
-              <!-- Chế độ 2 màu -->
               <label id="dualColorLabel" class="flex items-center gap-2 text-xs text-zinc-200 cursor-pointer">
                 <input id="chkDualColor" type="checkbox" class="w-4 h-4 rounded accent-white cursor-pointer" />
-                <span>Chế độ 2 màu</span>
+                <span id="txtDualColor">Chế độ 2 màu</span>
               </label>
-              <!-- Tự đổi màu RGB -->
               <label class="flex items-center gap-2 text-xs text-zinc-200 cursor-pointer">
                 <input id="chkAutoRgb" type="checkbox" class="w-4 h-4 rounded accent-white cursor-pointer" />
-                <span>Tự đổi màu theo bass</span>
+                <span id="txtAutoRgb">Tự đổi màu theo bass</span>
               </label>
             </div>
           </div>
@@ -324,50 +336,49 @@
           <!-- Màu chớp chính & phụ -->
           <div class="flex flex-wrap items-center gap-3">
             <div class="flex items-center gap-2">
-              <input id="colorFlash1" type="color" value="#ffffff" title="Chọn màu chớp chính" />
+              <input id="colorFlash1" type="color" value="#ffffff" />
               <div class="text-xs">
-                <div class="text-zinc-200 font-medium">Màu chớp</div>
+                <div id="txtFlashColor" class="text-zinc-200 font-medium">Màu chớp</div>
                 <div id="colorFlash1Hex" class="text-[10px] font-mono text-zinc-400 uppercase">#FFFFFF</div>
               </div>
             </div>
 
-            <!-- Ô chọn màu 2 (hiện khi bật Chế độ 2 màu) -->
             <div id="colorFlash2Wrap" class="hidden flex items-center gap-2 pl-2 border-l border-white/15">
-              <input id="colorFlash2" type="color" value="#00f0ff" title="Chọn màu chớp viền đối diện" />
+              <input id="colorFlash2" type="color" value="#00f0ff" />
               <div class="text-xs">
-                <div class="text-zinc-200 font-medium">Màu viền 2</div>
+                <div id="txtEdgeColor2" class="text-zinc-200 font-medium">Màu viền 2</div>
                 <div id="colorFlash2Hex" class="text-[10px] font-mono text-zinc-400 uppercase">#00F0FF</div>
               </div>
             </div>
 
             <!-- Bảng màu nhanh cho màu chớp -->
             <div class="flex items-center flex-wrap gap-1.5 ml-auto" id="flashSwatches">
-              <button data-color="#ffffff" title="Trắng" class="w-6 h-6 rounded-full border border-white/40 hover:scale-110 transition" style="background:#ffffff"></button>
-              <button data-color="#ff1e42" title="Đỏ" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#ff1e42"></button>
-              <button data-color="#2563eb" title="Xanh dương" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#2563eb"></button>
-              <button data-color="#00f0ff" title="Cyan" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#00f0ff"></button>
-              <button data-color="#a855f7" title="Tím" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#a855f7"></button>
-              <button data-color="#ec4899" title="Hồng" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#ec4899"></button>
-              <button data-color="#facc15" title="Vàng" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#facc15"></button>
-              <button data-color="#22c55e" title="Xanh lá" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#22c55e"></button>
+              <button data-color="#ffffff" class="w-6 h-6 rounded-full border border-white/40 hover:scale-110 transition" style="background:#ffffff"></button>
+              <button data-color="#ff1e42" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#ff1e42"></button>
+              <button data-color="#2563eb" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#2563eb"></button>
+              <button data-color="#00f0ff" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#00f0ff"></button>
+              <button data-color="#a855f7" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#a855f7"></button>
+              <button data-color="#ec4899" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#ec4899"></button>
+              <button data-color="#facc15" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#facc15"></button>
+              <button data-color="#22c55e" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#22c55e"></button>
             </div>
           </div>
 
           <!-- Màu nền -->
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <div class="flex items-center gap-2">
-              <input id="colorBg" type="color" value="#000000" title="Chọn màu nền" />
+              <input id="colorBg" type="color" value="#000000" />
               <div class="text-xs">
-                <div class="text-zinc-200 font-medium">Màu nền</div>
+                <div id="txtBgColor" class="text-zinc-200 font-medium">Màu nền</div>
                 <div id="colorBgHex" class="text-[10px] font-mono text-zinc-400 uppercase">#000000</div>
               </div>
             </div>
 
             <div class="flex items-center flex-wrap gap-1.5 ml-auto" id="bgSwatches">
-              <button data-bg="#000000" title="Đen tuyệt đối" class="px-2.5 py-1 rounded-lg text-[11px] bg-black border border-white/25 hover:border-white/60 transition text-zinc-200">Đen</button>
-              <button data-bg="#111827" title="Xám đậm" class="px-2.5 py-1 rounded-lg text-[11px] bg-[#111827] border border-white/20 hover:border-white/60 transition text-zinc-200">Xám đậm</button>
-              <button data-bg="#050b1f" title="Xanh đêm" class="px-2.5 py-1 rounded-lg text-[11px] bg-[#050b1f] border border-white/20 hover:border-white/60 transition text-zinc-200">Xanh đêm</button>
-              <button data-bg="#ffffff" title="Trắng" class="px-2.5 py-1 rounded-lg text-[11px] bg-white border border-zinc-400 hover:opacity-90 transition text-black font-medium">Trắng</button>
+              <button id="bgBtnBlack" data-bg="#000000" class="px-2.5 py-1 rounded-lg text-[11px] bg-black border border-white/25 hover:border-white/60 transition text-zinc-200">Đen</button>
+              <button id="bgBtnGray" data-bg="#111827" class="px-2.5 py-1 rounded-lg text-[11px] bg-[#111827] border border-white/20 hover:border-white/60 transition text-zinc-200">Xám đậm</button>
+              <button id="bgBtnNavy" data-bg="#050b1f" class="px-2.5 py-1 rounded-lg text-[11px] bg-[#050b1f] border border-white/20 hover:border-white/60 transition text-zinc-200">Xanh đêm</button>
+              <button id="bgBtnWhite" data-bg="#ffffff" class="px-2.5 py-1 rounded-lg text-[11px] bg-white border border-zinc-400 hover:opacity-90 transition text-black font-medium">Trắng</button>
             </div>
           </div>
         </div>
@@ -375,46 +386,41 @@
 
       <!-- Hàng 3: Các thanh trượt tinh chỉnh thời gian thực -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 pt-4">
-        <!-- Ngưỡng đập Bass -->
         <div class="flex flex-col gap-1.5">
           <div class="flex justify-between text-xs">
-            <label for="sliderThreshold" class="text-zinc-300">Ngưỡng Bass</label>
+            <label id="lblThreshold" for="sliderThreshold" class="text-zinc-300">Ngưỡng Bass</label>
             <span id="valThreshold" class="font-mono text-zinc-400">45%</span>
           </div>
           <input id="sliderThreshold" type="range" min="0" max="100" step="1" value="45" />
         </div>
 
-        <!-- Độ nhạy âm thanh -->
         <div class="flex flex-col gap-1.5">
           <div class="flex justify-between text-xs">
-            <label for="sliderGain" class="text-zinc-300">Độ nhạy</label>
+            <label id="lblGain" for="sliderGain" class="text-zinc-300">Độ nhạy</label>
             <span id="valGain" class="font-mono text-zinc-400">1.5x</span>
           </div>
           <input id="sliderGain" type="range" min="0.5" max="4.0" step="0.1" value="1.5" />
         </div>
 
-        <!-- Độ mượt tắt đèn -->
         <div class="flex flex-col gap-1.5">
           <div class="flex justify-between text-xs">
-            <label for="sliderDecay" class="text-zinc-300">Độ mượt tắt đèn</label>
+            <label id="lblDecay" for="sliderDecay" class="text-zinc-300">Độ mượt tắt đèn</label>
             <span id="valDecay" class="font-mono text-zinc-400">0.84</span>
           </div>
           <input id="sliderDecay" type="range" min="0.55" max="0.96" step="0.01" value="0.84" />
         </div>
 
-        <!-- Độ rộng viền -->
         <div id="edgeWidthWrap" class="flex flex-col gap-1.5 transition-opacity">
           <div class="flex justify-between text-xs">
-            <label for="sliderEdgeWidth" class="text-zinc-300">Độ rộng viền</label>
+            <label id="lblEdgeWidth" for="sliderEdgeWidth" class="text-zinc-300">Độ rộng viền</label>
             <span id="valEdgeWidth" class="font-mono text-zinc-400">18%</span>
           </div>
           <input id="sliderEdgeWidth" type="range" min="5" max="50" step="1" value="18" />
         </div>
 
-        <!-- Độ sáng tối đa -->
         <div class="flex flex-col gap-1.5">
           <div class="flex justify-between text-xs">
-            <label for="sliderBrightness" class="text-zinc-300">Độ sáng tối đa</label>
+            <label id="lblBrightness" for="sliderBrightness" class="text-zinc-300">Độ sáng tối đa</label>
             <span id="valBrightness" class="font-mono text-zinc-400">100%</span>
           </div>
           <input id="sliderBrightness" type="range" min="10" max="100" step="1" value="100" />
@@ -428,7 +434,7 @@
       type="button"
       class="pointer-events-auto mt-3 px-4 py-1.5 rounded-full bg-zinc-950/70 hover:bg-zinc-900/90 backdrop-blur-md border border-white/10 text-xs text-zinc-300 hover:text-white transition flex items-center gap-1.5 shadow-lg"
     >
-      <span>Lướt xuống để xem giới thiệu</span>
+      <span id="txtScrollHint">Lướt xuống để xem giới thiệu</span>
       <span class="inline-block animate-bounce">↓</span>
     </button>
   </section>
@@ -441,13 +447,13 @@
     <div class="rounded-2xl bg-zinc-950/80 backdrop-blur-xl border border-white/15 shadow-2xl p-6 sm:p-8 flex flex-col gap-8">
       <!-- Khối Giới thiệu -->
       <div class="flex flex-col gap-3">
-        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium uppercase tracking-wider text-zinc-200">
+        <div id="badgeAbout" class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium uppercase tracking-wider text-zinc-200">
           Giới thiệu
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+        <h2 id="txtAboutTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-white">
           Giới thiệu về Noirflash
         </h2>
-        <p class="text-sm text-zinc-300 leading-relaxed">
+        <p id="txtAboutDesc" class="text-sm text-zinc-300 leading-relaxed">
           Noirflash là ứng dụng web nhẹ nhàng biến màn hình laptop hoặc MacBook của bạn thành hệ thống đèn chớp phản ứng theo nhịp bass thời gian thực. Đặc biệt tối ưu cho setup 2 màn hình: mở nhạc ở màn hình phụ và trình chiếu ánh sáng chớp sạch 100% trên màn hình chính mà không cần cài đặt phần mềm nặng máy.
         </p>
       </div>
@@ -455,29 +461,29 @@
       <!-- Lưới 4 tính năng nổi bật -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex flex-col gap-1.5">
-          <h3 class="text-sm font-semibold text-white">Bắt nhạc trực tiếp, không cần cài app</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed">
+          <h3 id="txtFeat1Title" class="text-sm font-semibold text-white">Bắt nhạc trực tiếp, không cần cài app</h3>
+          <p id="txtFeat1Desc" class="text-xs text-zinc-400 leading-relaxed">
             Hỗ trợ thu âm thanh trực tiếp từ Tab trình duyệt, Micro hoặc driver ảo BlackHole trên macOS, kèm chế độ Demo 128 BPM để thử đèn ngay.
           </p>
         </div>
 
         <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex flex-col gap-1.5">
-          <h3 class="text-sm font-semibold text-white">Tùy biến toàn bộ màu sắc &amp; kiểu viền</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed">
+          <h3 id="txtFeat2Title" class="text-sm font-semibold text-white">Tùy biến toàn bộ màu sắc &amp; kiểu viền</h3>
+          <p id="txtFeat2Desc" class="text-xs text-zinc-400 leading-relaxed">
             Chọn tự do mọi màu chớp, màu nền, bật chế độ 2 màu đối xứng, tự đổi màu RGB theo nhịp bass và chuyển đổi linh hoạt giữa 4 kiểu chớp.
           </p>
         </div>
 
         <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex flex-col gap-1.5">
-          <h3 class="text-sm font-semibold text-white">Toàn màn hình siêu gọn &amp; tự lưu cấu hình</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed">
+          <h3 id="txtFeat3Title" class="text-sm font-semibold text-white">Toàn màn hình siêu gọn &amp; tự lưu cấu hình</h3>
+          <p id="txtFeat3Desc" class="text-xs text-zinc-400 leading-relaxed">
             Ẩn sạch giao diện và con trỏ chuột chỉ bằng một phím bấm. Mọi thiết lập màu sắc, ngưỡng bass và độ nhạy đều được tự động ghi nhớ.
           </p>
         </div>
 
         <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex flex-col gap-1.5">
-          <h3 class="text-sm font-semibold text-white">Mẹo chỉnh dịu mắt cho phòng tối</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed">
+          <h3 id="txtFeat4Title" class="text-sm font-semibold text-white">Mẹo chỉnh dịu mắt cho phòng tối</h3>
+          <p id="txtFeat4Desc" class="text-xs text-zinc-400 leading-relaxed">
             Giảm Độ sáng tối đa xuống 50–70%, tăng Độ mượt tắt đèn lên 0.88–0.94 và ưu tiên kiểu 2 viền để ánh sáng tỏa êm, dễ chịu khi nghe lâu.
           </p>
         </div>
@@ -485,21 +491,21 @@
 
       <!-- Bảng tóm tắt phím tắt nhanh -->
       <div class="p-4 rounded-xl bg-black/40 border border-white/10 flex flex-col gap-3">
-        <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Phím tắt nhanh</span>
+        <span id="lblShortcuts" class="text-xs font-medium uppercase tracking-wider text-zinc-400">Phím tắt nhanh</span>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-zinc-300">
           <div class="flex items-center gap-2">
             <kbd class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">F</kbd>
-            <span>Bật / tắt toàn màn hình</span>
+            <span id="txtKeyF">Bật / tắt toàn màn hình</span>
           </div>
           <div class="flex items-center gap-2">
             <kbd class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">H</kbd>
             <span class="text-zinc-500">/</span>
             <kbd class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">Space</kbd>
-            <span>Ẩn / hiện bảng chỉnh</span>
+            <span id="txtKeyH">Ẩn / hiện bảng chỉnh</span>
           </div>
           <div class="flex items-center gap-2">
-            <kbd class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">Click trống</kbd>
-            <span>Trình chiếu sạch</span>
+            <kbd id="kbdClickBlank" class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">Click trống</kbd>
+            <span id="txtKeyClick">Trình chiếu sạch</span>
           </div>
         </div>
       </div>
@@ -507,11 +513,11 @@
       <!-- Chân trang (Footer) -->
       <footer class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-xs sm:text-sm">
-          <span class="px-3 py-1 rounded-full bg-white text-black font-semibold text-xs shadow-sm">
+          <span id="txtCreatedByAi" class="px-3 py-1 rounded-full bg-white text-black font-semibold text-xs shadow-sm">
             Được tạo bởi AI
           </span>
           <span class="text-zinc-300 font-medium">
-            Tác giả: <strong class="text-white">NNTW</strong>
+            <span id="txtAuthorLabel">Tác giả:</span> <strong class="text-white">NNTW</strong>
           </span>
           <span class="text-zinc-600 hidden sm:inline">•</span>
           <a
@@ -520,7 +526,6 @@
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium transition"
           >
-            <!-- Icon SVG TikTok -->
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
             </svg>
@@ -542,9 +547,1201 @@
   <script>
     /**
      * ============================================================
-     * NOIRFLASH — Core Application Logic
+     * NOIRFLASH — Multi-Language & Core Application Logic (15 Languages)
      * ============================================================
      */
+
+    const TRANSLATIONS = {
+      vi: {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — Đèn Chớp Theo Nhạc',
+        statusIdle: 'Chưa kết nối âm thanh',
+        statusTab: 'Đang bắt nhạc từ Tab / Màn hình',
+        statusMicPrefix: 'Đang thu: ',
+        statusDemo: 'Đang chạy thử nhịp Bass (128 BPM)',
+        fullscreen: 'Toàn màn hình',
+        hidePanel: 'Ẩn bảng',
+        audioSource: 'Nguồn âm thanh',
+        tabAudio: 'Bắt nhạc từ Tab / Màn hình',
+        micAudio: 'Micro / BlackHole',
+        demoMode: 'Chạy thử nhịp (Demo)',
+        inputDevice: 'Thiết bị đầu vào:',
+        defaultDevicePrefix: 'Thiết bị âm thanh ',
+        liveBass: 'Nhịp Bass thực tế',
+        thresholdShort: 'Ngưỡng',
+        hitBadge: 'CHỚP',
+        meterTip: 'Mẹo: Kéo vạch trắng trên thanh đo sao cho chỉ khi tiếng trống/bass đập mạnh mới vượt qua vạch.',
+        lightingStyle: 'Kiểu chớp đèn',
+        styleLR: '2 Viền trái - phải',
+        styleTB: '2 Viền trên - dưới',
+        styleFrame: 'Khung 4 viền',
+        styleFull: 'Toàn màn hình',
+        colorCustom: 'Tùy chỉnh màu sắc',
+        dualColor: 'Chế độ 2 màu',
+        autoRgb: 'Tự đổi màu theo bass',
+        flashColor: 'Màu chớp',
+        edgeColor2: 'Màu viền 2',
+        bgColor: 'Màu nền',
+        bgBlack: 'Đen',
+        bgGray: 'Xám đậm',
+        bgNavy: 'Xanh đêm',
+        bgWhite: 'Trắng',
+        threshold: 'Ngưỡng Bass',
+        gain: 'Độ nhạy',
+        decay: 'Độ mượt tắt đèn',
+        edgeWidth: 'Độ rộng viền',
+        brightness: 'Độ sáng tối đa',
+        scrollHint: 'Lướt xuống để xem giới thiệu',
+        aboutBadge: 'Giới thiệu',
+        aboutTitle: 'Giới thiệu về Noirflash',
+        aboutDesc: 'Noirflash là ứng dụng web nhẹ nhàng biến màn hình laptop hoặc MacBook của bạn thành hệ thống đèn chớp phản ứng theo nhịp bass thời gian thực. Đặc biệt tối ưu cho setup 2 màn hình: mở nhạc ở màn hình phụ và trình chiếu ánh sáng chớp sạch 100% trên màn hình chính mà không cần cài đặt phần mềm nặng máy.',
+        feat1Title: 'Bắt nhạc trực tiếp, không cần cài app',
+        feat1Desc: 'Hỗ trợ thu âm thanh trực tiếp từ Tab trình duyệt, Micro hoặc driver ảo BlackHole trên macOS, kèm chế độ Demo 128 BPM để thử đèn ngay.',
+        feat2Title: 'Tùy biến toàn bộ màu sắc & kiểu viền',
+        feat2Desc: 'Chọn tự do mọi màu chớp, màu nền, bật chế độ 2 màu đối xứng, tự đổi màu RGB theo nhịp bass và chuyển đổi linh hoạt giữa 4 kiểu chớp.',
+        feat3Title: 'Toàn màn hình siêu gọn & tự lưu cấu hình',
+        feat3Desc: 'Ẩn sạch giao diện và con trỏ chuột chỉ bằng một phím bấm. Mọi thiết lập màu sắc, ngưỡng bass và độ nhạy đều được tự động ghi nhớ.',
+        feat4Title: 'Mẹo chỉnh dịu mắt cho phòng tối',
+        feat4Desc: 'Giảm Độ sáng tối đa xuống 50–70%, tăng Độ mượt tắt đèn lên 0.88–0.94 và ưu tiên kiểu 2 viền để ánh sáng tỏa êm, dễ chịu khi nghe lâu.',
+        shortcuts: 'Phím tắt nhanh',
+        keyF: 'Bật / tắt toàn màn hình',
+        keyH: 'Ẩn / hiện bảng chỉnh',
+        clickBlank: 'Click trống',
+        keyClick: 'Trình chiếu sạch',
+        createdByAi: 'Được tạo bởi AI',
+        authorLabel: 'Tác giả:',
+        backToTop: '↑ Quay lại sân khấu đèn',
+        toastNoTabSupport: 'Trình duyệt này không hỗ trợ bắt âm thanh Tab. Hãy dùng Chrome hoặc Edge.',
+        toastNoTabAudio: 'Chưa có âm thanh! Hãy nhớ tick ô "Chia sẻ âm thanh tab" khi chọn.',
+        toastTabConnected: 'Đã kết nối âm thanh từ Tab thành công!',
+        toastTabStopped: 'Đã dừng chia sẻ âm thanh Tab.',
+        toastTabError: 'Không thể bắt âm thanh Tab: ',
+        toastNoMicSupport: 'Trình duyệt không hỗ trợ truy cập Micro.',
+        toastMicConnected: 'Đã kết nối: ',
+        toastMicError: 'Không thể mở Micro/BlackHole. Hãy cấp quyền Micro cho trình duyệt.',
+        toastDemoOff: 'Đã tắt chế độ chạy thử.',
+        toastDemoOn: 'Đang chạy thử nhịp Bass 128 BPM — Hãy thử đổi màu & kiểu viền!',
+        toastPanelHidden: 'Nhấn H hoặc chạm màn hình để hiện lại bảng chỉnh',
+        toastFullscreenErr: 'Không thể bật toàn màn hình tự động.'
+      },
+      en: {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — Bass-Reactive Light Visualizer',
+        statusIdle: 'No audio connected',
+        statusTab: 'Capturing audio from Tab / Screen',
+        statusMicPrefix: 'Listening: ',
+        statusDemo: 'Running Bass Demo (128 BPM)',
+        fullscreen: 'Fullscreen',
+        hidePanel: 'Hide Panel',
+        audioSource: 'Audio Source',
+        tabAudio: 'Capture Tab / Screen Audio',
+        micAudio: 'Microphone / BlackHole',
+        demoMode: 'Test Beat (Demo)',
+        inputDevice: 'Input Device:',
+        defaultDevicePrefix: 'Audio Input ',
+        liveBass: 'Live Bass Level',
+        thresholdShort: 'Threshold',
+        hitBadge: 'FLASH',
+        meterTip: 'Tip: Drag the white marker so only strong kick/bass hits cross the threshold.',
+        lightingStyle: 'Lighting Style',
+        styleLR: 'Left - Right Edges',
+        styleTB: 'Top - Bottom Edges',
+        styleFrame: '4-Side Frame',
+        styleFull: 'Fullscreen Flash',
+        colorCustom: 'Color Customization',
+        dualColor: 'Dual Color Mode',
+        autoRgb: 'Auto RGB on Bass',
+        flashColor: 'Flash Color',
+        edgeColor2: '2nd Edge Color',
+        bgColor: 'Background',
+        bgBlack: 'Black',
+        bgGray: 'Dark Gray',
+        bgNavy: 'Midnight',
+        bgWhite: 'White',
+        threshold: 'Bass Threshold',
+        gain: 'Sensitivity',
+        decay: 'Fade Smoothness',
+        edgeWidth: 'Edge Width',
+        brightness: 'Max Brightness',
+        scrollHint: 'Scroll down to read about Noirflash',
+        aboutBadge: 'About',
+        aboutTitle: 'About Noirflash',
+        aboutDesc: 'Noirflash is a lightweight web application that turns your laptop or MacBook screen into a real-time bass-reactive strobe light. Optimized for dual-monitor setups: play music on your secondary display while running a 100% clean, distraction-free light show on your main screen with zero app installation.',
+        feat1Title: 'Direct Audio Capture, No App Needed',
+        feat1Desc: 'Captures audio straight from a browser tab, microphone, or virtual driver like BlackHole on macOS, plus a 128 BPM Demo Mode for instant testing.',
+        feat2Title: 'Full Color & Edge Style Customization',
+        feat2Desc: 'Freely pick any flash and background color, enable symmetrical two-tone edges, auto-cycle RGB on bass hits, and switch across 4 lighting layouts.',
+        feat3Title: 'Clean Presentation Mode & Auto-Save',
+        feat3Desc: 'Hide all UI controls and the mouse cursor with a single key. Every color, threshold, and sensitivity setting is saved automatically.',
+        feat4Title: 'Eye-Comfort Tips for Dark Rooms',
+        feat4Desc: 'Lower Max Brightness to 50–70%, increase Fade Smoothness to 0.88–0.94, and use dual-edge lighting for a softer ambient glow during long sessions.',
+        shortcuts: 'Keyboard Shortcuts',
+        keyF: 'Toggle fullscreen',
+        keyH: 'Show / hide control panel',
+        clickBlank: 'Click Canvas',
+        keyClick: 'Clean presentation mode',
+        createdByAi: 'Created by AI',
+        authorLabel: 'Author:',
+        backToTop: '↑ Back to Light Stage',
+        toastNoTabSupport: 'This browser does not support tab audio capture. Please use Chrome or Edge.',
+        toastNoTabAudio: 'No audio detected! Be sure to check "Share tab audio" when selecting.',
+        toastTabConnected: 'Connected to tab audio successfully!',
+        toastTabStopped: 'Tab audio sharing stopped.',
+        toastTabError: 'Could not capture tab audio: ',
+        toastNoMicSupport: 'This browser does not support microphone access.',
+        toastMicConnected: 'Connected: ',
+        toastMicError: 'Unable to access Microphone/BlackHole. Please allow microphone permission.',
+        toastDemoOff: 'Demo mode stopped.',
+        toastDemoOn: 'Running 128 BPM Bass Demo — Try changing colors & edge styles!',
+        toastPanelHidden: 'Press H or click anywhere to show controls again',
+        toastFullscreenErr: 'Unable to enter fullscreen automatically.'
+      },
+      zh: {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — 随低音律动的屏幕闪光灯',
+        statusIdle: '未连接音频',
+        statusTab: '正在捕获标签页/屏幕音频',
+        statusMicPrefix: '正在接收: ',
+        statusDemo: '正在运行低音演示 (128 BPM)',
+        fullscreen: '全屏显示',
+        hidePanel: '隐藏面板',
+        audioSource: '音频来源',
+        tabAudio: '捕获标签页 / 屏幕音频',
+        micAudio: '麦克风 / BlackHole',
+        demoMode: '节拍演示 (Demo)',
+        inputDevice: '输入设备:',
+        defaultDevicePrefix: '音频输入设备 ',
+        liveBass: '实时低音强度',
+        thresholdShort: '阈值',
+        hitBadge: '闪烁',
+        meterTip: '提示：拖动白色标记线，使只有重低音/鼓点敲击时才超过阈值。',
+        lightingStyle: '闪光样式',
+        styleLR: '左右双边缘',
+        styleTB: '上下双边缘',
+        styleFrame: '四边光框',
+        styleFull: '全屏闪烁',
+        colorCustom: '自定义颜色',
+        dualColor: '双色对称模式',
+        autoRgb: '随低音自动变色',
+        flashColor: '闪光颜色',
+        edgeColor2: '第二边缘颜色',
+        bgColor: '背景颜色',
+        bgBlack: '纯黑',
+        bgGray: '深灰',
+        bgNavy: '午夜蓝',
+        bgWhite: '纯白',
+        threshold: '低音触发阈值',
+        gain: '灵敏度',
+        decay: '熄灭平滑度',
+        edgeWidth: '边缘宽度',
+        brightness: '最大亮度',
+        scrollHint: '向下滑动查看应用介绍',
+        aboutBadge: '关于',
+        aboutTitle: '关于 Noirflash',
+        aboutDesc: 'Noirflash 是一款轻量级网页应用，可将你的笔记本或 MacBook 屏幕变成实时随重低音律动的氛围闪光灯。专为双屏用户优化：在副屏播放音乐，主屏呈现 100% 纯净无干扰的灯光秀，无需安装任何软件。',
+        feat1Title: '直接捕获音频，无需安装软件',
+        feat1Desc: '支持直接捕获浏览器标签页音频、麦克风或 macOS 虚拟声卡 BlackHole，内置 128 BPM 演示模式随时预览效果。',
+        feat2Title: '全自由度颜色与光效定制',
+        feat2Desc: '自由选择任意闪光色与背景色，开启对称双色模式、重低音自动 RGB 变色，并在 4 种闪光布局间无缝切换。',
+        feat3Title: '纯净演示模式与自动保存',
+        feat3Desc: '一键隐藏所有控制面板与鼠标指针。所有颜色、阈值与灵敏度设置均会自动保存在本地。',
+        feat4Title: '暗光环境护眼建议',
+        feat4Desc: '将最大亮度调至 50–70%，熄灭平滑度调高至 0.88–0.94，并优先使用双边缘模式，长时间听歌更柔和舒适。',
+        shortcuts: '快捷键',
+        keyF: '切换全屏模式',
+        keyH: '显示 / 隐藏控制面板',
+        clickBlank: '点击空白处',
+        keyClick: '纯净演示模式',
+        createdByAi: '由 AI 创建',
+        authorLabel: '作者:',
+        backToTop: '↑ 返回灯光舞台',
+        toastNoTabSupport: '当前浏览器不支持捕获标签页音频，请使用 Chrome 或 Edge。',
+        toastNoTabAudio: '未检测到音频！选择时请务必勾选“共享标签页音频”。',
+        toastTabConnected: '已成功连接标签页音频！',
+        toastTabStopped: '已停止共享标签页音频。',
+        toastTabError: '无法捕获标签页音频: ',
+        toastNoMicSupport: '当前浏览器不支持访问麦克风。',
+        toastMicConnected: '已连接: ',
+        toastMicError: '无法打开麦克风/BlackHole，请授予麦克风权限。',
+        toastDemoOff: '已关闭演示模式。',
+        toastDemoOn: '正在运行 128 BPM 低音演示 — 试试切换颜色和边框样式！',
+        toastPanelHidden: '按 H 键或点击屏幕任意位置重新显示控制面板',
+        toastFullscreenErr: '无法自动进入全屏模式。'
+      },
+      'zh-TW': {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — 隨重低音律動的螢幕閃光燈',
+        statusIdle: '尚未連接音訊',
+        statusTab: '正在擷取分頁 / 螢幕音訊',
+        statusMicPrefix: '正在接收: ',
+        statusDemo: '正在執行低音測試 (128 BPM)',
+        fullscreen: '全螢幕',
+        hidePanel: '隱藏面板',
+        audioSource: '音訊來源',
+        tabAudio: '擷取分頁 / 螢幕音訊',
+        micAudio: '麥克風 / BlackHole',
+        demoMode: '節拍測試 (Demo)',
+        inputDevice: '輸入裝置:',
+        defaultDevicePrefix: '音訊輸入裝置 ',
+        liveBass: '即時低音強度',
+        thresholdShort: '門檻',
+        hitBadge: '閃爍',
+        meterTip: '提示：拖曳白色標記線，讓只有重低音或鼓點敲擊時才超過門檻。',
+        lightingStyle: '閃光樣式',
+        styleLR: '左右雙邊緣',
+        styleTB: '上下雙邊緣',
+        styleFrame: '四邊光框',
+        styleFull: '全螢幕閃爍',
+        colorCustom: '自訂顏色',
+        dualColor: '雙色對稱模式',
+        autoRgb: '隨低音自動變色',
+        flashColor: '閃光顏色',
+        edgeColor2: '第二邊緣顏色',
+        bgColor: '背景顏色',
+        bgBlack: '純黑',
+        bgGray: '深灰',
+        bgNavy: '午夜藍',
+        bgWhite: '純白',
+        threshold: '低音觸發門檻',
+        gain: '靈敏度',
+        decay: '熄滅平滑度',
+        edgeWidth: '邊緣寬度',
+        brightness: '最大亮度',
+        scrollHint: '向下滑動查看介紹',
+        aboutBadge: '關於',
+        aboutTitle: '關於 Noirflash',
+        aboutDesc: 'Noirflash 是一款輕量級網頁應用，能將你的筆電或 MacBook 螢幕化身為即時隨重低音律動的氛圍閃光燈。專為雙螢幕配置最佳化：在副螢幕播放音樂，主螢幕呈現 100% 純淨無干擾的燈光秀，無需安裝任何軟體。',
+        feat1Title: '直接擷取音訊，無需安裝 App',
+        feat1Desc: '支援直接擷取瀏覽器分頁音訊、麥克風或 macOS 虛擬音效卡 BlackHole，並內建 128 BPM 測試模式即時預覽。',
+        feat2Title: '自由自訂顏色與光效樣式',
+        feat2Desc: '自由挑選任意閃光色與背景色，開啟對稱雙色模式、低音自動 RGB 變色，並在 4 種閃光版型間自由切換。',
+        feat3Title: '純淨展示模式與自動儲存',
+        feat3Desc: '一鍵隱藏所有控制面板與滑鼠游標。所有顏色、門檻與靈敏度設定皆會自動儲存。',
+        feat4Title: '暗房護眼小技巧',
+        feat4Desc: '將最大亮度調至 50–70%、熄滅平滑度調高至 0.88–0.94，並優先選用雙邊緣模式，長時間聆聽更柔和舒適。',
+        shortcuts: '快捷鍵',
+        keyF: '切換全螢幕',
+        keyH: '顯示 / 隱藏控制面板',
+        clickBlank: '點擊空白處',
+        keyClick: '純淨展示模式',
+        createdByAi: '由 AI 建立',
+        authorLabel: '作者:',
+        backToTop: '↑ 返回燈光舞台',
+        toastNoTabSupport: '此瀏覽器不支援擷取分頁音訊，請使用 Chrome 或 Edge。',
+        toastNoTabAudio: '未偵測到音訊！選取時請務必勾選「分享分頁音訊」。',
+        toastTabConnected: '已成功連接分頁音訊！',
+        toastTabStopped: '已停止分享分頁音訊。',
+        toastTabError: '無法擷取分頁音訊: ',
+        toastNoMicSupport: '此瀏覽器不支援存取麥克風。',
+        toastMicConnected: '已連接: ',
+        toastMicError: '無法開啟麥克風/BlackHole，請允許麥克風權限。',
+        toastDemoOff: '已關閉測試模式。',
+        toastDemoOn: '正在執行 128 BPM 低音測試 — 試試切換顏色與邊框樣式！',
+        toastPanelHidden: '按 H 鍵或點擊畫面任意處重新顯示控制面板',
+        toastFullscreenErr: '無法自動進入全螢幕。'
+      },
+      ja: {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — 重低音連動ライトビジュアライザー',
+        statusIdle: '音声未接続',
+        statusTab: 'タブ / 画面の音声をキャプチャ中',
+        statusMicPrefix: '入力中: ',
+        statusDemo: 'ベースデモ再生中 (128 BPM)',
+        fullscreen: '全画面',
+        hidePanel: 'パネルを隠す',
+        audioSource: 'オーディオソース',
+        tabAudio: 'タブ / 画面の音声を取得',
+        micAudio: 'マイク / BlackHole',
+        demoMode: 'ビートテスト (Demo)',
+        inputDevice: '入力デバイス:',
+        defaultDevicePrefix: 'オーディオ入力 ',
+        liveBass: 'リアルタイム低音レベル',
+        thresholdShort: 'しきい値',
+        hitBadge: '発光',
+        meterTip: 'ヒント：白いマーカーをドラッグし、強いキックやベース音だけが超えるように調整してください。',
+        lightingStyle: '発光スタイル',
+        styleLR: '左右エッジ',
+        styleTB: '上下エッジ',
+        styleFrame: '4辺フレーム',
+        styleFull: '全画面フラッシュ',
+        colorCustom: 'カラーカスタマイズ',
+        dualColor: '2色対称モード',
+        autoRgb: '低音でRGB自動切替',
+        flashColor: '発光カラー',
+        edgeColor2: '2つ目のエッジ色',
+        bgColor: '背景色',
+        bgBlack: 'ブラック',
+        bgGray: 'ダークグレー',
+        bgNavy: 'ミッドナイト',
+        bgWhite: 'ホワイト',
+        threshold: 'ベースしきい値',
+        gain: '感度',
+        decay: 'フェード滑らかさ',
+        edgeWidth: 'エッジの幅',
+        brightness: '最大輝度',
+        scrollHint: '下にスクロールして概要を見る',
+        aboutBadge: '概要',
+        aboutTitle: 'Noirflash について',
+        aboutDesc: 'Noirflash は、ノートPCや MacBook の画面をリアルタイムの重低音連動ライトに変える軽量Webアプリです。デュアルモニター環境に最適化されており、サブ画面で音楽を流しながらメイン画面で100%クリーンな光の演出を楽しめます。',
+        feat1Title: 'アプリ不要で音声をダイレクト取得',
+        feat1Desc: 'ブラウザのタブ音声、マイク、macOS の仮想オーディオドライバ BlackHole から直接入力可能。128 BPM のデモモードも搭載しています。',
+        feat2Title: 'カラーと発光スタイルの自由なカスタマイズ',
+        feat2Desc: '発光色と背景色を自由に選択でき、2色対称モード、低音連動のRGB自動切替、4種類のレイアウトに対応しています。',
+        feat3Title: 'クリーン表示モード＆設定自動保存',
+        feat3Desc: 'キーひとつで操作パネルとマウスカーソルを完全に非表示。色や感度などの設定はブラウザに自動保存されます。',
+        feat4Title: '暗い部屋で目に優しい設定のコツ',
+        feat4Desc: '最大輝度を 50〜70% に下げ、フェード滑らかさを 0.88〜0.94 に上げ、左右エッジ発光を使うと長時間でも目が疲れにくくなります。',
+        shortcuts: 'ショートカットキー',
+        keyF: '全画面表示の切替',
+        keyH: '操作パネルの表示 / 非表示',
+        clickBlank: '背景クリック',
+        keyClick: 'クリーン表示モード',
+        createdByAi: 'AI により作成',
+        authorLabel: '作者:',
+        backToTop: '↑ ライトステージへ戻る',
+        toastNoTabSupport: 'このブラウザはタブ音声の取得に非対応です。Chrome または Edge をご利用ください。',
+        toastNoTabAudio: '音声が検出されません！選択時に「タブの音声を共有」にチェックを入れてください。',
+        toastTabConnected: 'タブ音声の接続に成功しました！',
+        toastTabStopped: 'タブ音声の共有が停止されました。',
+        toastTabError: 'タブ音声を取得できませんでした: ',
+        toastNoMicSupport: 'このブラウザはマイクアクセスに対応していません。',
+        toastMicConnected: '接続完了: ',
+        toastMicError: 'マイク/BlackHoleを開けません。マイクの権限を許可してください。',
+        toastDemoOff: 'デモモードを停止しました。',
+        toastDemoOn: '128 BPM ベースデモ再生中 — 色やエッジスタイルを変更してみてください！',
+        toastPanelHidden: 'Hキーまたは画面タップで操作パネルを再表示します',
+        toastFullscreenErr: '全画面表示に自動で切り替えられませんでした。'
+      },
+      ko: {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — 베이스 반응형 화면 조명 비주얼라이저',
+        statusIdle: '오디오 연결 안 됨',
+        statusTab: '탭 / 화면 오디오 캡처 중',
+        statusMicPrefix: '수신 중: ',
+        statusDemo: '베이스 데모 실행 중 (128 BPM)',
+        fullscreen: '전체 화면',
+        hidePanel: '패널 숨기기',
+        audioSource: '오디오 소스',
+        tabAudio: '탭 / 화면 오디오 캡처',
+        micAudio: '마이크 / BlackHole',
+        demoMode: '비트 테스트 (Demo)',
+        inputDevice: '입력 장치:',
+        defaultDevicePrefix: '오디오 입력 ',
+        liveBass: '실시간 베이스 레벨',
+        thresholdShort: '임계값',
+        hitBadge: '플래시',
+        meterTip: '팁: 강한 킥이나 베이스 비트만 흰색 기준선을 넘도록 드래그해 조절하세요.',
+        lightingStyle: '조명 스타일',
+        styleLR: '좌우 양쪽 테두리',
+        styleTB: '상하 양쪽 테두리',
+        styleFrame: '4면 프레임',
+        styleFull: '전체 화면 플래시',
+        colorCustom: '색상 사용자 지정',
+        dualColor: '듀얼 컬러 모드',
+        autoRgb: '베이스에 맞춰 RGB 자동 변경',
+        flashColor: '플래시 색상',
+        edgeColor2: '보조 테두리 색상',
+        bgColor: '배경 색상',
+        bgBlack: '블랙',
+        bgGray: '다크 그레이',
+        bgNavy: '미드나잇',
+        bgWhite: '화이트',
+        threshold: '베이스 임계값',
+        gain: '민감도',
+        decay: '페이드 부드러움',
+        edgeWidth: '테두리 너비',
+        brightness: '최대 밝기',
+        scrollHint: '아래로 스크롤하여 소개 보기',
+        aboutBadge: '소개',
+        aboutTitle: 'Noirflash 소개',
+        aboutDesc: 'Noirflash는 노트북이나 MacBook 화면을 실시간 베이스 반응형 조명으로 바꿔주는 가벼운 웹 앱입니다. 듀얼 모니터 환경에 최적화되어 보조 화면에서 음악을 틀고 메인 화면에서 100% 깔끔한 라이트 쇼를 즐길 수 있습니다.',
+        feat1Title: '앱 설치 없이 오디오 직접 캡처',
+        feat1Desc: '브라우저 탭 오디오, 마이크 또는 macOS 가상 드라이버 BlackHole에서 직접 소리를 받아오며, 즉시 테스트할 수 있는 128 BPM 데모 모드를 제공합니다.',
+        feat2Title: '모든 색상 및 테두리 스타일 커스터마이징',
+        feat2Desc: '원하는 플래시 색상과 배경색을 자유롭게 고르고, 대칭 듀얼 컬러, 베이스 연동 자동 RGB 변경 및 4가지 조명 스타일을 전환할 수 있습니다.',
+        feat3Title: '깔끔한 프레젠테이션 모드 및 자동 저장',
+        feat3Desc: '단축키 하나로 모든 UI와 마우스 커서를 숨길 수 있습니다. 색상, 임계값, 민감도 설정은 자동으로 저장됩니다.',
+        feat4Title: '어두운 방에서 눈이 편안한 설정 팁',
+        feat4Desc: '최대 밝기를 50~70%로 낮추고 페이드 부드러움을 0.88~0.94로 높인 뒤 양쪽 테두리 모드를 사용하면 장시간 감상에도 눈이 편안합니다.',
+        shortcuts: '단축키',
+        keyF: '전체 화면 전환',
+        keyH: '제어 패널 표시 / 숨기기',
+        clickBlank: '빈 화면 클릭',
+        keyClick: '깔끔한 프레젠테이션 모드',
+        createdByAi: 'AI로 제작됨',
+        authorLabel: '제작자:',
+        backToTop: '↑ 조명 스테이지로 돌아가기',
+        toastNoTabSupport: '이 브라우저는 탭 오디오 캡처를 지원하지 않습니다. Chrome 또는 Edge를 사용하세요.',
+        toastNoTabAudio: '오디오가 감지되지 않았습니다! 선택 시 "탭 오디오 공유"를 반드시 체크하세요.',
+        toastTabConnected: '탭 오디오에 성공적으로 연결되었습니다!',
+        toastTabStopped: '탭 오디오 공유가 중지되었습니다.',
+        toastTabError: '탭 오디오를 캡처할 수 없습니다: ',
+        toastNoMicSupport: '이 브라우저는 마이크 접근을 지원하지 않습니다.',
+        toastMicConnected: '연결됨: ',
+        toastMicError: '마이크/BlackHole을 열 수 없습니다. 마이크 권한을 허용해 주세요.',
+        toastDemoOff: '데모 모드가 중지되었습니다.',
+        toastDemoOn: '128 BPM 베이스 데모 실행 중 — 색상과 테두리 스타일을 바꿔보세요!',
+        toastPanelHidden: 'H 키를 누르거나 화면을 터치하면 패널이 다시 나타납니다',
+        toastFullscreenErr: '자동으로 전체 화면을 켤 수 없습니다.'
+      },
+      es: {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — Visualizador de Luz Reactivo al Bajo',
+        statusIdle: 'Sin audio conectado',
+        statusTab: 'Capturando audio de Pestaña / Pantalla',
+        statusMicPrefix: 'Escuchando: ',
+        statusDemo: 'Modo Demo de Bajo (128 BPM)',
+        fullscreen: 'Pantalla completa',
+        hidePanel: 'Ocultar panel',
+        audioSource: 'Fuente de audio',
+        tabAudio: 'Capturar audio de Pestaña / Pantalla',
+        micAudio: 'Micrófono / BlackHole',
+        demoMode: 'Probar ritmo (Demo)',
+        inputDevice: 'Dispositivo de entrada:',
+        defaultDevicePrefix: 'Entrada de audio ',
+        liveBass: 'Nivel de bajos en vivo',
+        thresholdShort: 'Umbral',
+        hitBadge: 'DESTELLO',
+        meterTip: 'Consejo: Arrastra la línea blanca para que solo los golpes fuertes de bajo la superen.',
+        lightingStyle: 'Estilo de iluminación',
+        styleLR: 'Bordes Izq. - Der.',
+        styleTB: 'Bordes Sup. - Inf.',
+        styleFrame: 'Marco de 4 lados',
+        styleFull: 'Pantalla completa',
+        colorCustom: 'Personalización de color',
+        dualColor: 'Modo de 2 colores',
+        autoRgb: 'Cambio RGB automático',
+        flashColor: 'Color de destello',
+        edgeColor2: 'Color borde 2',
+        bgColor: 'Color de fondo',
+        bgBlack: 'Negro',
+        bgGray: 'Gris oscuro',
+        bgNavy: 'Azul noche',
+        bgWhite: 'Blanco',
+        threshold: 'Umbral de bajos',
+        gain: 'Sensibilidad',
+        decay: 'Suavidad de apagado',
+        edgeWidth: 'Ancho de borde',
+        brightness: 'Brillo máximo',
+        scrollHint: 'Desliza hacia abajo para ver más información',
+        aboutBadge: 'Acerca de',
+        aboutTitle: 'Acerca de Noirflash',
+        aboutDesc: 'Noirflash es una aplicación web ligera que convierte la pantalla de tu portátil o MacBook en una luz estroboscópica reactiva a los bajos en tiempo real. Optimizada para dos monitores: reproduce música en la pantalla secundaria mientras disfrutas de un espectáculo limpio en la principal sin instalar programas.',
+        feat1Title: 'Captura directa sin instalar apps',
+        feat1Desc: 'Captura audio directamente desde una pestaña del navegador, micrófono o controlador virtual BlackHole en macOS, además de un modo Demo a 128 BPM.',
+        feat2Title: 'Personalización total de colores y bordes',
+        feat2Desc: 'Elige cualquier color de destello y fondo, activa bordes simétricos de dos tonos, cambio automático RGB con el bajo y 4 estilos visuales.',
+        feat3Title: 'Modo presentación limpio y autoguardado',
+        feat3Desc: 'Oculta toda la interfaz y el cursor con una sola tecla. Todos tus ajustes de color, umbral y sensibilidad se guardan automáticamente.',
+        feat4Title: 'Consejos para cuidar la vista en salas oscuras',
+        feat4Desc: 'Reduce el Brillo máximo al 50–70%, sube la Suavidad de apagado a 0.88–0.94 y usa los bordes laterales para una luz más suave.',
+        shortcuts: 'Atajos de teclado',
+        keyF: 'Activar / salir de pantalla completa',
+        keyH: 'Mostrar / ocultar panel',
+        clickBlank: 'Clic en fondo',
+        keyClick: 'Modo presentación limpio',
+        createdByAi: 'Creado por IA',
+        authorLabel: 'Autor:',
+        backToTop: '↑ Volver al escenario de luz',
+        toastNoTabSupport: 'Este navegador no soporta captura de audio de pestaña. Usa Chrome o Edge.',
+        toastNoTabAudio: '¡Sin audio! Asegúrate de marcar "Compartir audio de la pestaña" al elegir.',
+        toastTabConnected: '¡Audio de la pestaña conectado con éxito!',
+        toastTabStopped: 'Se detuvo el audio compartido de la pestaña.',
+        toastTabError: 'No se pudo capturar el audio: ',
+        toastNoMicSupport: 'Este navegador no soporta acceso al micrófono.',
+        toastMicConnected: 'Conectado: ',
+        toastMicError: 'No se pudo abrir Micrófono/BlackHole. Concede permisos de micrófono.',
+        toastDemoOff: 'Modo demo desactivado.',
+        toastDemoOn: 'Ejecutando Demo de 128 BPM — ¡Prueba cambiar colores y bordes!',
+        toastPanelHidden: 'Pulsa H o toca la pantalla para volver a ver los controles',
+        toastFullscreenErr: 'No se pudo activar pantalla completa automáticamente.'
+      },
+      fr: {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — Visualiseur Lumineux Réactif aux Basses',
+        statusIdle: 'Aucun audio connecté',
+        statusTab: 'Capture audio depuis l’onglet / écran',
+        statusMicPrefix: 'Écoute : ',
+        statusDemo: 'Mode Démo Basses (128 BPM)',
+        fullscreen: 'Plein écran',
+        hidePanel: 'Masquer',
+        audioSource: 'Source audio',
+        tabAudio: 'Capturer l’audio Onglet / Écran',
+        micAudio: 'Microphone / BlackHole',
+        demoMode: 'Tester le rythme (Démo)',
+        inputDevice: 'Périphérique d’entrée :',
+        defaultDevicePrefix: 'Entrée audio ',
+        liveBass: 'Niveau de basses en direct',
+        thresholdShort: 'Seuil',
+        hitBadge: 'FLASH',
+        meterTip: 'Astuce : Faites glisser le repère blanc pour que seuls les coups de basse forts déclenchent le flash.',
+        lightingStyle: 'Style d’éclairage',
+        styleLR: 'Bords Gauche - Droite',
+        styleTB: 'Bords Haut - Bas',
+        styleFrame: 'Cadre 4 côtés',
+        styleFull: 'Plein écran',
+        colorCustom: 'Personnalisation des couleurs',
+        dualColor: 'Mode 2 couleurs',
+        autoRgb: 'Couleur RGB auto',
+        flashColor: 'Couleur du flash',
+        edgeColor2: 'Couleur bord 2',
+        bgColor: 'Couleur de fond',
+        bgBlack: 'Noir',
+        bgGray: 'Gris foncé',
+        bgNavy: 'Nuit',
+        bgWhite: 'Blanc',
+        threshold: 'Seuil des basses',
+        gain: 'Sensibilité',
+        decay: 'Douceur d’extinction',
+        edgeWidth: 'Largeur des bords',
+        brightness: 'Luminosité max',
+        scrollHint: 'Faites défiler pour en savoir plus',
+        aboutBadge: 'À propos',
+        aboutTitle: 'À propos de Noirflash',
+        aboutDesc: 'Noirflash est une application web légère qui transforme l’écran de votre ordinateur portable ou MacBook en éclairage réactif aux basses en temps réel. Idéal pour un double écran : lancez la musique sur l’écran secondaire et profitez d’un spectacle lumineux épuré sur l’écran principal sans installer de logiciel.',
+        feat1Title: 'Capture audio directe, sans installation',
+        feat1Desc: 'Capte le son directement depuis un onglet du navigateur, un microphone ou BlackHole sur macOS, avec un mode Démo 128 BPM intégré.',
+        feat2Title: 'Couleurs et styles entièrement personnalisables',
+        feat2Desc: 'Choisissez librement chaque couleur, activez le mode bicolore symétrique, le changement RGB automatique et 4 styles d’affichage.',
+        feat3Title: 'Mode présentation épuré et sauvegarde auto',
+        feat3Desc: 'Masquez l’interface et le curseur d’une seule touche. Tous vos réglages sont enregistrés automatiquement.',
+        feat4Title: 'Conseils confort visuel dans le noir',
+        feat4Desc: 'Réduisez la luminosité max à 50–70 %, augmentez la douceur d’extinction à 0,88–0,94 et privilégiez les bords latéraux.',
+        shortcuts: 'Raccourcis clavier',
+        keyF: 'Activer / quitter le plein écran',
+        keyH: 'Afficher / masquer le panneau',
+        clickBlank: 'Clic sur le fond',
+        keyClick: 'Mode présentation épuré',
+        createdByAi: 'Créé par IA',
+        authorLabel: 'Auteur :',
+        backToTop: '↑ Retour à la scène lumineuse',
+        toastNoTabSupport: 'Ce navigateur ne prend pas en charge la capture audio d’onglet. Utilisez Chrome ou Edge.',
+        toastNoTabAudio: 'Aucun son détecté ! Cochez bien « Partager l’audio de l’onglet » lors de la sélection.',
+        toastTabConnected: 'Audio de l’onglet connecté avec succès !',
+        toastTabStopped: 'Partage audio de l’onglet arrêté.',
+        toastTabError: 'Impossible de capturer l’audio : ',
+        toastNoMicSupport: 'Ce navigateur ne prend pas en charge l’accès au microphone.',
+        toastMicConnected: 'Connecté : ',
+        toastMicError: 'Impossible d’ouvrir le Micro/BlackHole. Autorisez l’accès au microphone.',
+        toastDemoOff: 'Mode démo désactivé.',
+        toastDemoOn: 'Démo Basses 128 BPM active — Essayez de changer les couleurs !',
+        toastPanelHidden: 'Appuyez sur H ou cliquez sur l’écran pour réafficher les réglages',
+        toastFullscreenErr: 'Impossible de passer en plein écran automatiquement.'
+      },
+      de: {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — Bass-reaktiver Bildschirm-Lichtvisualizer',
+        statusIdle: 'Kein Audio verbunden',
+        statusTab: 'Tab- / Bildschirmaudio wird erfasst',
+        statusMicPrefix: 'Aktiv: ',
+        statusDemo: 'Bass-Demo läuft (128 BPM)',
+        fullscreen: 'Vollbild',
+        hidePanel: 'Ausblenden',
+        audioSource: 'Audioquelle',
+        tabAudio: 'Tab- / Bildschirmaudio erfassen',
+        micAudio: 'Mikrofon / BlackHole',
+        demoMode: 'Beat testen (Demo)',
+        inputDevice: 'Eingabegerät:',
+        defaultDevicePrefix: 'Audioeingang ',
+        liveBass: 'Live-Basspegel',
+        thresholdShort: 'Schwelle',
+        hitBadge: 'BLITZ',
+        meterTip: 'Tipp: Ziehe die weiße Linie so, dass nur kräftige Bassschläge darüber liegen.',
+        lightingStyle: 'Lichtstil',
+        styleLR: 'Ränder Links - Rechts',
+        styleTB: 'Ränder Oben - Unten',
+        styleFrame: '4-Seiten-Rahmen',
+        styleFull: 'Vollbild-Blitz',
+        colorCustom: 'Farbanpassung',
+        dualColor: '2-Farben-Modus',
+        autoRgb: 'Auto-RGB bei Bass',
+        flashColor: 'Blitzfarbe',
+        edgeColor2: '2. Randfarbe',
+        bgColor: 'Hintergrund',
+        bgBlack: 'Schwarz',
+        bgGray: 'Dunkelgrau',
+        bgNavy: 'Nachtblau',
+        bgWhite: 'Weiß',
+        threshold: 'Bass-Schwellenwert',
+        gain: 'Empfindlichkeit',
+        decay: 'Abkling-Sanftheit',
+        edgeWidth: 'Randbreite',
+        brightness: 'Max. Helligkeit',
+        scrollHint: 'Nach unten scrollen für Infos',
+        aboutBadge: 'Über',
+        aboutTitle: 'Über Noirflash',
+        aboutDesc: 'Noirflash ist eine schlanke Web-App, die deinen Laptop- oder MacBook-Bildschirm in ein bassreaktives Stroboskoplicht verwandelt. Optimiert für Dual-Monitor-Setups: Musik auf dem Zweitbildschirm abspielen und auf dem Hauptbildschirm eine saubere Lichtshow genießen – ganz ohne Installation.',
+        feat1Title: 'Direkte Audioerfassung ohne App',
+        feat1Desc: 'Erfasst Ton direkt aus Browser-Tabs, Mikrofon oder BlackHole unter macOS – inklusive 128-BPM-Demomodus zum sofortigen Testen.',
+        feat2Title: 'Volle Farb- und Stil-Anpassung',
+        feat2Desc: 'Wähle beliebige Blitz- und Hintergrundfarben, symmetrische Zweifarben-Ränder, automatischen RGB-Wechsel und 4 Lichtstile.',
+        feat3Title: 'Sauberer Präsentationsmodus & Auto-Save',
+        feat3Desc: 'Blende Bedienelemente und Mauszeiger mit einer Taste aus. Alle Einstellungen werden automatisch gespeichert.',
+        feat4Title: 'Augenschonende Tipps für dunkle Räume',
+        feat4Desc: 'Reduziere die max. Helligkeit auf 50–70 %, erhöhe die Abkling-Sanftheit auf 0,88–0,94 und nutze Seitenränder für sanfteres Licht.',
+        shortcuts: 'Tastenkürzel',
+        keyF: 'Vollbild umschalten',
+        keyH: 'Steuerfeld ein- / ausblenden',
+        clickBlank: 'Hintergrund klicken',
+        keyClick: 'Sauberer Präsentationsmodus',
+        createdByAi: 'Erstellt mit KI',
+        authorLabel: 'Autor:',
+        backToTop: '↑ Zurück zur Lichtbühne',
+        toastNoTabSupport: 'Dieser Browser unterstützt keine Tab-Audioerfassung. Bitte Chrome oder Edge verwenden.',
+        toastNoTabAudio: 'Kein Ton erkannt! Bitte aktiviere „Tab-Audio teilen“ bei der Auswahl.',
+        toastTabConnected: 'Tab-Audio erfolgreich verbunden!',
+        toastTabStopped: 'Tab-Audiofreigabe beendet.',
+        toastTabError: 'Tab-Audio konnte nicht erfasst werden: ',
+        toastNoMicSupport: 'Dieser Browser unterstützt keinen Mikrofonzugriff.',
+        toastMicConnected: 'Verbunden: ',
+        toastMicError: 'Mikrofon/BlackHole konnte nicht geöffnet werden. Bitte Berechtigung erteilen.',
+        toastDemoOff: 'Demomodus beendet.',
+        toastDemoOn: '128 BPM Bass-Demo läuft — Probiere Farben & Ränder aus!',
+        toastPanelHidden: 'Drücke H oder klicke auf den Bildschirm, um das Menü anzuzeigen',
+        toastFullscreenErr: 'Vollbild konnte nicht automatisch aktiviert werden.'
+      },
+      pt: {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — Visualizador de Luz Reativo aos Graves',
+        statusIdle: 'Nenhum áudio conectado',
+        statusTab: 'Capturando áudio da Aba / Tela',
+        statusMicPrefix: 'Ouvindo: ',
+        statusDemo: 'Modo Demo de Graves (128 BPM)',
+        fullscreen: 'Tela cheia',
+        hidePanel: 'Ocultar painel',
+        audioSource: 'Fonte de áudio',
+        tabAudio: 'Capturar áudio da Aba / Tela',
+        micAudio: 'Microfone / BlackHole',
+        demoMode: 'Testar batida (Demo)',
+        inputDevice: 'Dispositivo de entrada:',
+        defaultDevicePrefix: 'Entrada de áudio ',
+        liveBass: 'Nível de graves ao vivo',
+        thresholdShort: 'Limite',
+        hitBadge: 'FLASH',
+        meterTip: 'Dica: Arraste a linha branca para que apenas batidas fortes de grave ultrapassem o limite.',
+        lightingStyle: 'Estilo de iluminação',
+        styleLR: 'Bordas Esq. - Dir.',
+        styleTB: 'Bordas Sup. - Inf.',
+        styleFrame: 'Moldura 4 lados',
+        styleFull: 'Tela cheia',
+        colorCustom: 'Personalização de cores',
+        dualColor: 'Modo 2 cores',
+        autoRgb: 'Troca RGB automática',
+        flashColor: 'Cor do flash',
+        edgeColor2: 'Cor da borda 2',
+        bgColor: 'Cor de fundo',
+        bgBlack: 'Preto',
+        bgGray: 'Cinza escuro',
+        bgNavy: 'Azul noite',
+        bgWhite: 'Branco',
+        threshold: 'Limite de graves',
+        gain: 'Sensibilidade',
+        decay: 'Suavidade ao apagar',
+        edgeWidth: 'Largura da borda',
+        brightness: 'Brilho máximo',
+        scrollHint: 'Role para baixo para ver mais informações',
+        aboutBadge: 'Sobre',
+        aboutTitle: 'Sobre o Noirflash',
+        aboutDesc: 'O Noirflash é um aplicativo web leve que transforma a tela do seu notebook ou MacBook em uma luz estroboscópica reativa aos graves em tempo real. Otimizado para dois monitores: toque música na tela secundária enquanto exibe um show de luzes limpo na tela principal sem instalar nada.',
+        feat1Title: 'Captura direta sem instalar apps',
+        feat1Desc: 'Captura áudio diretamente de uma aba do navegador, microfone ou driver virtual BlackHole no macOS, além de um modo Demo a 128 BPM.',
+        feat2Title: 'Personalização total de cores e bordas',
+        feat2Desc: 'Escolha qualquer cor de flash e fundo, ative bordas simétricas de duas cores, troca automática RGB e 4 estilos visuais.',
+        feat3Title: 'Modo apresentação limpo e salvamento automático',
+        feat3Desc: 'Oculte toda a interface e o cursor com uma tecla. Todas as configurações são salvas automaticamente.',
+        feat4Title: 'Dicas de conforto visual no escuro',
+        feat4Desc: 'Reduza o Brilho máximo para 50–70%, aumente a Suavidade ao apagar para 0.88–0.94 e prefira as bordas laterais.',
+        shortcuts: 'Atalhos de teclado',
+        keyF: 'Alternar tela cheia',
+        keyH: 'Mostrar / ocultar painel',
+        clickBlank: 'Clicar no fundo',
+        keyClick: 'Modo apresentação limpo',
+        createdByAi: 'Criado por IA',
+        authorLabel: 'Autor:',
+        backToTop: '↑ Voltar ao palco de luz',
+        toastNoTabSupport: 'Este navegador não suporta captura de áudio da aba. Use Chrome ou Edge.',
+        toastNoTabAudio: 'Nenhum áudio detectado! Marque "Compartilhar áudio da guia" ao selecionar.',
+        toastTabConnected: 'Áudio da aba conectado com sucesso!',
+        toastTabStopped: 'Compartilhamento de áudio encerrado.',
+        toastTabError: 'Não foi possível capturar o áudio: ',
+        toastNoMicSupport: 'Este navegador não suporta acesso ao microfone.',
+        toastMicConnected: 'Conectado: ',
+        toastMicError: 'Não foi possível abrir Microfone/BlackHole. Permita o acesso ao microfone.',
+        toastDemoOff: 'Modo demo desativado.',
+        toastDemoOn: 'Executando Demo de 128 BPM — Experimente mudar cores e bordas!',
+        toastPanelHidden: 'Pressione H ou toque na tela para mostrar os controles novamente',
+        toastFullscreenErr: 'Não foi possível ativar a tela cheia automaticamente.'
+      },
+      ru: {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — Светомузыка под басы на экране',
+        statusIdle: 'Аудио не подключено',
+        statusTab: 'Захват звука из вкладки / экрана',
+        statusMicPrefix: 'Запись: ',
+        statusDemo: 'Демо-режим басов (128 BPM)',
+        fullscreen: 'Полный экран',
+        hidePanel: 'Скрыть панель',
+        audioSource: 'Источник звука',
+        tabAudio: 'Захват звука вкладки / экрана',
+        micAudio: 'Микрофон / BlackHole',
+        demoMode: 'Тест ритма (Демо)',
+        inputDevice: 'Устройство ввода:',
+        defaultDevicePrefix: 'Аудиовход ',
+        liveBass: 'Уровень басов',
+        thresholdShort: 'Порог',
+        hitBadge: 'ВСПЫШКА',
+        meterTip: 'Совет: перетащите белую линию так, чтобы её пересекали только сильные удары баса.',
+        lightingStyle: 'Стиль подсветки',
+        styleLR: 'Края слева и справа',
+        styleTB: 'Края сверху и снизу',
+        styleFrame: 'Рамка по 4 краям',
+        styleFull: 'Весь экран',
+        colorCustom: 'Настройка цветов',
+        dualColor: 'Двухцветный режим',
+        autoRgb: 'Автосмена RGB от баса',
+        flashColor: 'Цвет вспышки',
+        edgeColor2: 'Цвет 2-го края',
+        bgColor: 'Цвет фона',
+        bgBlack: 'Чёрный',
+        bgGray: 'Тёмно-серый',
+        bgNavy: 'Ночной синий',
+        bgWhite: 'Белый',
+        threshold: 'Порог баса',
+        gain: 'Чувствительность',
+        decay: 'Плавность затухания',
+        edgeWidth: 'Ширина краёв',
+        brightness: 'Макс. яркость',
+        scrollHint: 'Прокрутите вниз для описания',
+        aboutBadge: 'О проекте',
+        aboutTitle: 'О приложении Noirflash',
+        aboutDesc: 'Noirflash — лёгкое веб-приложение, превращающее экран ноутбука или MacBook в светомузыку, реагирующую на басы в реальном времени. Оптимизировано для двух мониторов: включайте музыку на втором экране, а на основном запускайте чистое световое шоу без установки программ.',
+        feat1Title: 'Прямой захват звука без установки программ',
+        feat1Desc: 'Захватывает звук напрямую из вкладки браузера, микрофона или виртуального драйвера BlackHole на macOS, плюс демо-режим 128 BPM.',
+        feat2Title: 'Полная настройка цветов и эффектов',
+        feat2Desc: 'Выбирайте любые цвета вспышки и фона, включайте симметричный двухцветный режим, автосмену RGB и 4 режима подсветки.',
+        feat3Title: 'Чистый режим показа и автосохранение',
+        feat3Desc: 'Скрывайте интерфейс и курсор одной клавишей. Все настройки цветов, порога и чувствительности сохраняются автоматически.',
+        feat4Title: 'Советы для комфорта глаз в темноте',
+        feat4Desc: 'Снизьте макс. яркость до 50–70 %, увеличьте плавность затухания до 0.88–0.94 и используйте боковую подсветку.',
+        shortcuts: 'Горячие клавиши',
+        keyF: 'Полноэкранный режим',
+        keyH: 'Показать / скрыть панель',
+        clickBlank: 'Клик по фону',
+        keyClick: 'Чистый режим показа',
+        createdByAi: 'Создано с помощью ИИ',
+        authorLabel: 'Автор:',
+        backToTop: '↑ Вернуться к световой сцене',
+        toastNoTabSupport: 'Браузер не поддерживает захват звука вкладки. Используйте Chrome или Edge.',
+        toastNoTabAudio: 'Звук не обнаружен! Обязательно отметьте «Поделиться аудио вкладки».',
+        toastTabConnected: 'Звук вкладки успешно подключён!',
+        toastTabStopped: 'Трансляция звука вкладки остановлена.',
+        toastTabError: 'Не удалось захватить звук: ',
+        toastNoMicSupport: 'Браузер не поддерживает доступ к микрофону.',
+        toastMicConnected: 'Подключено: ',
+        toastMicError: 'Не удалось открыть Микрофон/BlackHole. Разрешите доступ к микрофону.',
+        toastDemoOff: 'Демо-режим выключен.',
+        toastDemoOn: 'Запущено демо басов 128 BPM — попробуйте поменять цвета и края!',
+        toastPanelHidden: 'Нажмите H или коснитесь экрана, чтобы вернуть панель',
+        toastFullscreenErr: 'Не удалось автоматически включить полный экран.'
+      },
+      ar: {
+        dir: 'rtl',
+        pageTitle: 'Noirflash — إضاءة شاشة متفاعلة مع الإيقاع',
+        statusIdle: 'لا يوجد صوت متصل',
+        statusTab: 'التقاط الصوت من التبويب / الشاشة',
+        statusMicPrefix: 'جاري الاستماع: ',
+        statusDemo: 'تشغيل وضع التجربة (128 BPM)',
+        fullscreen: 'ملء الشاشة',
+        hidePanel: 'إخفاء اللوحة',
+        audioSource: 'مصدر الصوت',
+        tabAudio: 'التقاط صوت التبويب / الشاشة',
+        micAudio: 'الميكروفون / BlackHole',
+        demoMode: 'تجربة الإيقاع (Demo)',
+        inputDevice: 'جهاز الإدخال:',
+        defaultDevicePrefix: 'مدخل صوت ',
+        liveBass: 'مستوى البيس المباشر',
+        thresholdShort: 'الحد',
+        hitBadge: 'وميض',
+        meterTip: 'نصيحة: اسحب الخط الأبيض بحيث تتجاوزه ضربات البيس القوية فقط.',
+        lightingStyle: 'نمط الإضاءة',
+        styleLR: 'حواف يمين - يسار',
+        styleTB: 'حواف أعلى - أسفل',
+        styleFrame: 'إطار رباعي',
+        styleFull: 'ومضة كامل الشاشة',
+        colorCustom: 'تخصيص الألوان',
+        dualColor: 'وضع اللونين',
+        autoRgb: 'تغيير RGB تلقائي مع البيس',
+        flashColor: 'لون الوميض',
+        edgeColor2: 'لون الحافة 2',
+        bgColor: 'لون الخلفية',
+        bgBlack: 'أسود',
+        bgGray: 'رمادي داكن',
+        bgNavy: 'أزرق ليلي',
+        bgWhite: 'أبيض',
+        threshold: 'عتبة البيس',
+        gain: 'الحساسية',
+        decay: 'نعومة التلاشي',
+        edgeWidth: 'عرض الحافة',
+        brightness: 'أقصى سطوع',
+        scrollHint: 'مرر للأسفل لقراءة نبذة عن التطبيق',
+        aboutBadge: 'حول التطبيق',
+        aboutTitle: 'حول Noirflash',
+        aboutDesc: 'Noirflash هو تطبيق ويب خفيف يحوّل شاشة اللابتوب أو MacBook إلى إضاءة متفاعلة مع إيقاع البيس في الوقت الفعلي. مصمم خصيصاً لإعدادات الشاشتين: شغّل الموسيقى على الشاشة الثانوية واستمتع بعرض إضاءة نقي بنسبة 100% على الشاشة الرئيسية دون تثبيت أي برامج.',
+        feat1Title: 'التقاط مباشر للصوت بدون تطبيقات',
+        feat1Desc: 'يلتقط الصوت مباشرة من تبويب المتصفح أو الميكروفون أو BlackHole على macOS، مع وضع تجريبي 128 BPM.',
+        feat2Title: 'تخصيص كامل للألوان وأنماط الحواف',
+        feat2Desc: 'اختر أي لون للوميض والخلفية، وفعّل وضع اللونين المتماثلين وتغيير RGB التلقائي مع 4 أنماط إضاءة.',
+        feat3Title: 'وضع عرض نظيف وحفظ تلقائي',
+        feat3Desc: 'أخفِ جميع الأزرار ومؤشر الفأرة بضغطة زر واحدة. يتم حفظ جميع إعداداتك تلقائياً.',
+        feat4Title: 'نصائح لراحة العين في الغرف المظلمة',
+        feat4Desc: 'خفّض أقصى سطوع إلى 50–70%، وارفع نعومة التلاشي إلى 0.88–0.94 واستخدم إضاءة الحواف الجانبية.',
+        shortcuts: 'اختصارات لوحة المفاتيح',
+        keyF: 'تبديل ملء الشاشة',
+        keyH: 'إظهار / إخفاء لوحة التحكم',
+        clickBlank: 'النقر على الخلفية',
+        keyClick: 'وضع العرض النظيف',
+        createdByAi: 'تم الإنشاء بواسطة الذكاء الاصطناعي',
+        authorLabel: 'المطور:',
+        backToTop: '↑ العودة إلى منصة الإضاءة',
+        toastNoTabSupport: 'هذا المتصفح لا يدعم التقاط صوت التبويب. يرجى استخدام Chrome أو Edge.',
+        toastNoTabAudio: 'لم يتم اكتشاف صوت! تأكد من تفعيل خيار "مشاركة صوت علامة التبويب".',
+        toastTabConnected: 'تم الاتصال بصوت التبويب بنجاح!',
+        toastTabStopped: 'تم إيقاف مشاركة صوت التبويب.',
+        toastTabError: 'تعذر التقاط صوت التبويب: ',
+        toastNoMicSupport: 'هذا المتصفح لا يدعم الوصول إلى الميكروفون.',
+        toastMicConnected: 'متصل: ',
+        toastMicError: 'تعذر فتح الميكروفون/BlackHole. يرجى منح إذن الميكروفون.',
+        toastDemoOff: 'تم إيقاف الوضع التجريبي.',
+        toastDemoOn: 'جاري تشغيل تجربة البيس 128 BPM — جرّب تغيير الألوان والحواف!',
+        toastPanelHidden: 'اضغط H أو المس الشاشة لإظهار لوحة التحكم مجدداً',
+        toastFullscreenErr: 'تعذر تفعيل ملء الشاشة تلقائياً.'
+      },
+      hi: {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — बास-रिएक्टिव स्क्रीन लाइट विज़ुअलाइज़र',
+        statusIdle: 'कोई ऑडियो कनेक्ट नहीं है',
+        statusTab: 'टैब / स्क्रीन से ऑडियो कैप्चर हो रहा है',
+        statusMicPrefix: 'सुन रहा है: ',
+        statusDemo: 'बास डेमो चल रहा है (128 BPM)',
+        fullscreen: 'पूर्ण स्क्रीन',
+        hidePanel: 'पैनल छिपाएँ',
+        audioSource: 'ऑडियो स्रोत',
+        tabAudio: 'टैब / स्क्रीन ऑडियो कैप्चर करें',
+        micAudio: 'माइक्रोफ़ोन / BlackHole',
+        demoMode: 'बीट टेस्ट (Demo)',
+        inputDevice: 'इनपुट डिवाइस:',
+        defaultDevicePrefix: 'ऑडियो इनपुट ',
+        liveBass: 'लाइव बास स्तर',
+        thresholdShort: 'सीमा',
+        hitBadge: 'फ़्लैश',
+        meterTip: 'सुझाव: सफ़ेद रेखा को खींचें ताकि केवल तेज़ बास बीट्स ही इसे पार करें।',
+        lightingStyle: 'लाइटिंग स्टाइल',
+        styleLR: 'बाएँ - दाएँ किनारे',
+        styleTB: 'ऊपर - नीचे किनारे',
+        styleFrame: '4-तरफ़ा फ़्रेम',
+        styleFull: 'पूर्ण स्क्रीन फ़्लैश',
+        colorCustom: 'रंग अनुकूलन',
+        dualColor: 'डुअल कलर मोड',
+        autoRgb: 'बास पर ऑटो RGB बदलाव',
+        flashColor: 'फ़्लैश रंग',
+        edgeColor2: 'दूसरा किनारा रंग',
+        bgColor: 'पृष्ठभूमि रंग',
+        bgBlack: 'काला',
+        bgGray: 'गहरा स्लेटी',
+        bgNavy: 'मिडनाइट',
+        bgWhite: 'सफ़ेद',
+        threshold: 'बास सीमा',
+        gain: 'संवेदनशीलता',
+        decay: 'फ़ेड स्मूदनेस',
+        edgeWidth: 'किनारे की चौड़ाई',
+        brightness: 'अधिकतम चमक',
+        scrollHint: 'परिचय देखने के लिए नीचे स्क्रॉल करें',
+        aboutBadge: 'परिचय',
+        aboutTitle: 'Noirflash के बारे में',
+        aboutDesc: 'Noirflash एक हल्का वेब ऐप है जो आपके लैपटॉप या MacBook की स्क्रीन को रीयल-टाइम बास-रिएक्टिव लाइट में बदल देता है। डुअल-मॉनिटर सेटअप के लिए विशेष रूप से अनुकूलित: बिना किसी ऐप इंस्टॉल किए मुख्य स्क्रीन पर 100% साफ़ लाइट शो चलाएँ।',
+        feat1Title: 'बिना ऐप इंस्टॉल किए सीधा ऑडियो कैप्चर',
+        feat1Desc: 'ब्राउज़र टैब, माइक्रोफ़ोन या macOS पर BlackHole से सीधे ऑडियो लेता है, साथ ही तुरंत टेस्ट के लिए 128 BPM डेमो मोड भी है।',
+        feat2Title: 'रंगों और किनारों का पूर्ण अनुकूलन',
+        feat2Desc: 'कोई भी फ़्लैश और बैकग्राउंड रंग चुनें, डुअल-कलर मोड, ऑटो RGB और 4 लाइटिंग लेआउट में स्विच करें।',
+        feat3Title: 'क्लीन प्रेजेंटेशन मोड और ऑटो-सेव',
+        feat3Desc: 'एक बटन से सभी कंट्रोल और माउस कर्सर छिपाएँ। आपकी सभी सेटिंग्स अपने आप सेव रहती हैं।',
+        feat4Title: 'अँधेरे कमरे में आँखों के आराम के सुझाव',
+        feat4Desc: 'अधिकतम चमक को 50–70% रखें, फ़ेड स्मूदनेस को 0.88–0.94 तक बढ़ाएँ और साइड एज लाइटिंग का उपयोग करें।',
+        shortcuts: 'कीबोर्ड शॉर्टकट',
+        keyF: 'पूर्ण स्क्रीन टॉगल करें',
+        keyH: 'कंट्रोल पैनल दिखाएँ / छिपाएँ',
+        clickBlank: 'खाली जगह क्लिक',
+        keyClick: 'क्लीन प्रेजेंटेशन मोड',
+        createdByAi: 'AI द्वारा निर्मित',
+        authorLabel: 'लेखक:',
+        backToTop: '↑ लाइट स्टेज पर वापस जाएँ',
+        toastNoTabSupport: 'यह ब्राउज़र टैब ऑडियो कैप्चर सपोर्ट नहीं करता। कृपया Chrome या Edge उपयोग करें।',
+        toastNoTabAudio: 'कोई ऑडियो नहीं मिला! चुनते समय "Share tab audio" पर ज़रूर टिक करें।',
+        toastTabConnected: 'टैब ऑडियो सफलतापूर्वक कनेक्ट हो गया!',
+        toastTabStopped: 'टैब ऑडियो शेयरिंग बंद हो गई।',
+        toastTabError: 'टैब ऑडियो कैप्चर नहीं हो सका: ',
+        toastNoMicSupport: 'यह ब्राउज़र माइक्रोफ़ोन एक्सेस सपोर्ट नहीं करता।',
+        toastMicConnected: 'कनेक्टेड: ',
+        toastMicError: 'माइक्रोफ़ोन/BlackHole नहीं खुल सका। कृपया अनुमति दें।',
+        toastDemoOff: 'डेमो मोड बंद किया गया।',
+        toastDemoOn: '128 BPM बास डेमो चल रहा है — रंग और स्टाइल बदलकर देखें!',
+        toastPanelHidden: 'कंट्रोल वापस दिखाने के लिए H दबाएँ या स्क्रीन पर क्लिक करें',
+        toastFullscreenErr: 'पूर्ण स्क्रीन अपने आप चालू नहीं हो सकी।'
+      },
+      th: {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — ไฟกะพริบตามจังหวะเบสบนหน้าจอ',
+        statusIdle: 'ยังไม่เชื่อมต่อเสียง',
+        statusTab: 'กำลังจับเสียงจากแท็บ / หน้าจอ',
+        statusMicPrefix: 'กำลังรับเสียง: ',
+        statusDemo: 'กำลังทดสอบจังหวะเบส (128 BPM)',
+        fullscreen: 'เต็มหน้าจอ',
+        hidePanel: 'ซ่อนแผงควบคุม',
+        audioSource: 'แหล่งที่มาของเสียง',
+        tabAudio: 'จับเสียงจากแท็บ / หน้าจอ',
+        micAudio: 'ไมโครโฟน / BlackHole',
+        demoMode: 'ทดสอบจังหวะ (Demo)',
+        inputDevice: 'อุปกรณ์รับเสียง:',
+        defaultDevicePrefix: 'อุปกรณ์เสียง ',
+        liveBass: 'ระดับเบสแบบเรียลไทม์',
+        thresholdShort: 'ขีดจำกัด',
+        hitBadge: 'กะพริบ',
+        meterTip: 'เคล็ดลับ: ลากเส้นสีขาวเพื่อให้เฉพาะจังหวะเบสหรือกลองหนักๆ เท่านั้นที่ผ่านเส้นนี้',
+        lightingStyle: 'รูปแบบไฟกะพริบ',
+        styleLR: 'ขอบซ้าย - ขวา',
+        styleTB: 'ขอบบน - ล่าง',
+        styleFrame: 'กรอบ 4 ด้าน',
+        styleFull: 'กะพริบเต็มหน้าจอ',
+        colorCustom: 'ปรับแต่งสี',
+        dualColor: 'โหมด 2 สี',
+        autoRgb: 'เปลี่ยนสี RGB อัตโนมัติตามเบส',
+        flashColor: 'สีไฟกะพริบ',
+        edgeColor2: 'สีขอบที่ 2',
+        bgColor: 'สีพื้นหลัง',
+        bgBlack: 'ดำ',
+        bgGray: 'เทาเข้ม',
+        bgNavy: 'น้ำเงินเข้ม',
+        bgWhite: 'ขาว',
+        threshold: 'ระดับตัดเบส',
+        gain: 'ความไวเสียง',
+        decay: 'ความนุ่มนวลตอนดับ',
+        edgeWidth: 'ความกว้างขอบ',
+        brightness: 'ความสว่างสูงสุด',
+        scrollHint: 'เลื่อนลงเพื่อดูรายละเอียดเพิ่มเติม',
+        aboutBadge: 'เกี่ยวกับ',
+        aboutTitle: 'เกี่ยวกับ Noirflash',
+        aboutDesc: 'Noirflash คือเว็บแอปขนาดเบาที่เปลี่ยนหน้าจอโน้ตบุ๊กหรือ MacBook ของคุณให้เป็นไฟกะพริบตามจังหวะเบสแบบเรียลไทม์ ออกแบบมาเพื่อการใช้งาน 2 หน้าจอโดยเฉพาะ เปิดเพลงบนจอรองและแสดงไฟบนจอหลักได้ทันทีโดยไม่ต้องติดตั้งโปรแกรม',
+        feat1Title: 'จับเสียงได้โดยตรง ไม่ต้องลงแอป',
+        feat1Desc: 'รองรับการจับเสียงจากแท็บเบราว์เซอร์ ไมโครโฟน หรือ BlackHole บน macOS พร้อมโหมด Demo 128 BPM ให้ลองเล่นทันที',
+        feat2Title: 'ปรับแต่งสีและรูปแบบขอบได้อิสระ',
+        feat2Desc: 'เลือกสีไฟและสีพื้นหลังได้ตามใจ เปิดโหมด 2 สีสมมาตร เปลี่ยนสี RGB อัตโนมัติ และสลับได้ 4 รูปแบบ',
+        feat3Title: 'โหมดแสดงผลสะอาดตาและบันทึกอัตโนมัติ',
+        feat3Desc: 'ซ่อนปุ่มควบคุมและเมาส์ได้ในปุ่มเดียว การตั้งค่าสีและความไวทั้งหมดจะถูกบันทึกไว้อัตโนมัติ',
+        feat4Title: 'เคล็ดลับถนอมสายตาในห้องมืด',
+        feat4Desc: 'ลดความสว่างสูงสุดเหลือ 50–70% เพิ่มความนุ่มนวลตอนดับเป็น 0.88–0.94 และเลือกใช้ไฟขอบซ้าย-ขวา',
+        shortcuts: 'คีย์ลัด',
+        keyF: 'เปิด / ปิดเต็มหน้าจอ',
+        keyH: 'แสดง / ซ่อนแผงควบคุม',
+        clickBlank: 'คลิกพื้นที่ว่าง',
+        keyClick: 'โหมดแสดงผลสะอาดตา',
+        createdByAi: 'สร้างโดย AI',
+        authorLabel: 'ผู้สร้าง:',
+        backToTop: '↑ กลับสู่เวทีไฟ',
+        toastNoTabSupport: 'เบราว์เซอร์นี้ไม่รองรับการจับเสียงจากแท็บ กรุณาใช้ Chrome หรือ Edge',
+        toastNoTabAudio: 'ไม่พบสัญญาณเสียง! อย่าลืมติ๊กช่อง "แชร์เสียงของแท็บ" ตอนเลือกหน้าต่าง',
+        toastTabConnected: 'เชื่อมต่อเสียงจากแท็บสำเร็จแล้ว!',
+        toastTabStopped: 'หยุดการแชร์เสียงจากแท็บแล้ว',
+        toastTabError: 'ไม่สามารถจับเสียงจากแท็บได้: ',
+        toastNoMicSupport: 'เบราว์เซอร์นี้ไม่รองรับการเข้าถึงไมโครโฟน',
+        toastMicConnected: 'เชื่อมต่อแล้ว: ',
+        toastMicError: 'ไม่สามารถเปิดไมโครโฟน/BlackHole ได้ กรุณาอนุญาตสิทธิ์ไมโครโฟน',
+        toastDemoOff: 'ปิดโหมดทดสอบแล้ว',
+        toastDemoOn: 'กำลังทดสอบจังหวะเบส 128 BPM — ลองเปลี่ยนสีและรูปแบบขอบดูสิ!',
+        toastPanelHidden: 'กดปุ่ม H หรือแตะหน้าจอเพื่อแสดงแผงควบคุมอีกครั้ง',
+        toastFullscreenErr: 'ไม่สามารถเปิดเต็มหน้าจออัตโนมัติได้'
+      },
+      id: {
+        dir: 'ltr',
+        pageTitle: 'Noirflash — Visualizer Lampu Layar Reaktif Bass',
+        statusIdle: 'Audio belum terhubung',
+        statusTab: 'Menangkap audio dari Tab / Layar',
+        statusMicPrefix: 'Mendengarkan: ',
+        statusDemo: 'Menjalankan Demo Bass (128 BPM)',
+        fullscreen: 'Layar penuh',
+        hidePanel: 'Sembunyikan',
+        audioSource: 'Sumber Audio',
+        tabAudio: 'Tangkap Audio Tab / Layar',
+        micAudio: 'Mikrofon / BlackHole',
+        demoMode: 'Uji Ketukan (Demo)',
+        inputDevice: 'Perangkat Input:',
+        defaultDevicePrefix: 'Input Audio ',
+        liveBass: 'Level Bass Langsung',
+        thresholdShort: 'Ambang',
+        hitBadge: 'KILAT',
+        meterTip: 'Tips: Geser garis putih agar hanya ketukan bass yang kuat yang melewatinya.',
+        lightingStyle: 'Gaya Pencahayaan',
+        styleLR: 'Tepi Kiri - Kanan',
+        styleTB: 'Tepi Atas - Bawah',
+        styleFrame: 'Bingkai 4 Sisi',
+        styleFull: 'Kilat Layar Penuh',
+        colorCustom: 'Kustomisasi Warna',
+        dualColor: 'Mode 2 Warna',
+        autoRgb: 'Ubah Warna RGB Otomatis',
+        flashColor: 'Warna Kilat',
+        edgeColor2: 'Warna Tepi 2',
+        bgColor: 'Warna Latar',
+        bgBlack: 'Hitam',
+        bgGray: 'Abu Gelap',
+        bgNavy: 'Biru Malam',
+        bgWhite: 'Putih',
+        threshold: 'Ambang Bass',
+        gain: 'Sensitivitas',
+        decay: 'Kehalusan Redup',
+        edgeWidth: 'Lebar Tepi',
+        brightness: 'Kecerahan Maks',
+        scrollHint: 'Gulir ke bawah untuk melihat info',
+        aboutBadge: 'Tentang',
+        aboutTitle: 'Tentang Noirflash',
+        aboutDesc: 'Noirflash adalah aplikasi web ringan yang mengubah layar laptop atau MacBook Anda menjadi lampu kilat yang bereaksi terhadap ketukan bass secara real-time. Dioptimalkan untuk pengaturan dua monitor: putar musik di layar kedua sambil menampilkan pertunjukan cahaya bersih di layar utama tanpa instalasi aplikasi.',
+        feat1Title: 'Tangkap Audio Langsung Tanpa Instal Aplikasi',
+        feat1Desc: 'Menangkap audio langsung dari tab browser, mikrofon, atau BlackHole di macOS, dilengkapi Mode Demo 128 BPM untuk pengujian instan.',
+        feat2Title: 'Kustomisasi Penuh Warna & Gaya Tepi',
+        feat2Desc: 'Pilih warna kilat dan latar belakang secara bebas, aktifkan mode dua warna simetris, perubahan RGB otomatis, dan 4 gaya pencahayaan.',
+        feat3Title: 'Mode Presentasi Bersih & Simpan Otomatis',
+        feat3Desc: 'Sembunyikan semua kontrol dan kursor mouse dengan satu tombol. Semua pengaturan warna dan sensitivitas tersimpan otomatis.',
+        feat4Title: 'Tips Nyaman di Mata untuk Ruangan Gelap',
+        feat4Desc: 'Turunkan Kecerahan Maks ke 50–70%, naikkan Kehalusan Redup ke 0.88–0.94, dan gunakan pencahayaan tepi samping.',
+        shortcuts: 'Pintasan Keyboard',
+        keyF: 'Aktifkan / keluar layar penuh',
+        keyH: 'Tampilkan / sembunyikan panel',
+        clickBlank: 'Klik Area Kosong',
+        keyClick: 'Mode presentasi bersih',
+        createdByAi: 'Dibuat oleh AI',
+        authorLabel: 'Pembuat:',
+        backToTop: '↑ Kembali ke Panggung Cahaya',
+        toastNoTabSupport: 'Browser ini tidak mendukung tangkapan audio tab. Gunakan Chrome atau Edge.',
+        toastNoTabAudio: 'Audio tidak terdeteksi! Pastikan mencentang "Bagikan audio tab" saat memilih.',
+        toastTabConnected: 'Berhasil terhubung ke audio tab!',
+        toastTabStopped: 'Berbagi audio tab dihentikan.',
+        toastTabError: 'Gagal menangkap audio tab: ',
+        toastNoMicSupport: 'Browser ini tidak mendukung akses mikrofon.',
+        toastMicConnected: 'Terhubung: ',
+        toastMicError: 'Tidak dapat membuka Mikrofon/BlackHole. Izinkan akses mikrofon.',
+        toastDemoOff: 'Mode demo dimatikan.',
+        toastDemoOn: 'Menjalankan Demo Bass 128 BPM — Coba ubah warna & gaya tepi!',
+        toastPanelHidden: 'Tekan H atau ketuk layar untuk menampilkan kontrol lagi',
+        toastFullscreenErr: 'Tidak dapat masuk ke layar penuh secara otomatis.'
+      }
+    };
+
+    const LANG_STORAGE_KEY = 'noirflash_lang_v1';
+    let currentLang = detectInitialLang();
+    let currentStatusState = 'idle'; // 'idle' | 'tab' | 'mic' | 'demo'
+    let currentMicLabel = '';
+
+    function detectInitialLang() {
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved && TRANSLATIONS[saved]) return saved;
+      } catch (e) {}
+
+      const navLang = (navigator.language || 'vi').toLowerCase();
+      if (navLang.startsWith('vi')) return 'vi';
+      if (navLang === 'zh-tw' || navLang === 'zh-hk' || navLang.includes('hant')) return 'zh-TW';
+      if (navLang.startsWith('zh')) return 'zh';
+      if (navLang.startsWith('ja')) return 'ja';
+      if (navLang.startsWith('ko')) return 'ko';
+      if (navLang.startsWith('es')) return 'es';
+      if (navLang.startsWith('fr')) return 'fr';
+      if (navLang.startsWith('de')) return 'de';
+      if (navLang.startsWith('pt')) return 'pt';
+      if (navLang.startsWith('ru')) return 'ru';
+      if (navLang.startsWith('ar')) return 'ar';
+      if (navLang.startsWith('hi')) return 'hi';
+      if (navLang.startsWith('th')) return 'th';
+      if (navLang.startsWith('id')) return 'id';
+      return 'en';
+    }
+
+    function t(key) {
+      const pack = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+      return pack[key] !== undefined ? pack[key] : TRANSLATIONS.en[key];
+    }
+
+    function applyLanguage(langCode) {
+      if (!TRANSLATIONS[langCode]) langCode = 'en';
+      currentLang = langCode;
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, langCode);
+      } catch (e) {}
+
+      document.documentElement.lang = langCode;
+      document.documentElement.dir = t('dir');
+      document.title = t('pageTitle');
+
+      const langSelect = document.getElementById('langSelect');
+      if (langSelect) langSelect.value = langCode;
+
+      document.getElementById('txtFullscreen').textContent = t('fullscreen');
+      document.getElementById('txtHidePanel').textContent = t('hidePanel');
+      document.getElementById('lblAudioSource').textContent = t('audioSource');
+      document.getElementById('txtTabAudio').textContent = t('tabAudio');
+      document.getElementById('txtMicAudio').textContent = t('micAudio');
+      document.getElementById('txtDemoMode').textContent = t('demoMode');
+      document.getElementById('lblInputDevice').textContent = t('inputDevice');
+      document.getElementById('lblLiveBass').textContent = t('liveBass');
+      document.getElementById('lblThresholdShort').textContent = t('thresholdShort');
+      document.getElementById('hitIndicator').textContent = t('hitBadge');
+      document.getElementById('txtMeterTip').textContent = t('meterTip');
+
+      document.getElementById('lblLightingStyle').textContent = t('lightingStyle');
+      document.getElementById('txtStyleLR').textContent = t('styleLR');
+      document.getElementById('txtStyleTB').textContent = t('styleTB');
+      document.getElementById('txtStyleFrame').textContent = t('styleFrame');
+      document.getElementById('txtStyleFull').textContent = t('styleFull');
+
+      document.getElementById('lblColorCustom').textContent = t('colorCustom');
+      document.getElementById('txtDualColor').textContent = t('dualColor');
+      document.getElementById('txtAutoRgb').textContent = t('autoRgb');
+      document.getElementById('txtFlashColor').textContent = t('flashColor');
+      document.getElementById('txtEdgeColor2').textContent = t('edgeColor2');
+      document.getElementById('txtBgColor').textContent = t('bgColor');
+      document.getElementById('bgBtnBlack').textContent = t('bgBlack');
+      document.getElementById('bgBtnGray').textContent = t('bgGray');
+      document.getElementById('bgBtnNavy').textContent = t('bgNavy');
+      document.getElementById('bgBtnWhite').textContent = t('bgWhite');
+
+      document.getElementById('lblThreshold').textContent = t('threshold');
+      document.getElementById('lblGain').textContent = t('gain');
+      document.getElementById('lblDecay').textContent = t('decay');
+      document.getElementById('lblEdgeWidth').textContent = t('edgeWidth');
+      document.getElementById('lblBrightness').textContent = t('brightness');
+      document.getElementById('txtScrollHint').textContent = t('scrollHint');
+
+      document.getElementById('badgeAbout').textContent = t('aboutBadge');
+      document.getElementById('txtAboutTitle').textContent = t('aboutTitle');
+      document.getElementById('txtAboutDesc').textContent = t('aboutDesc');
+      document.getElementById('txtFeat1Title').textContent = t('feat1Title');
+      document.getElementById('txtFeat1Desc').textContent = t('feat1Desc');
+      document.getElementById('txtFeat2Title').textContent = t('feat2Title');
+      document.getElementById('txtFeat2Desc').textContent = t('feat2Desc');
+      document.getElementById('txtFeat3Title').textContent = t('feat3Title');
+      document.getElementById('txtFeat3Desc').textContent = t('feat3Desc');
+      document.getElementById('txtFeat4Title').textContent = t('feat4Title');
+      document.getElementById('txtFeat4Desc').textContent = t('feat4Desc');
+
+      document.getElementById('lblShortcuts').textContent = t('shortcuts');
+      document.getElementById('txtKeyF').textContent = t('keyF');
+      document.getElementById('txtKeyH').textContent = t('keyH');
+      document.getElementById('kbdClickBlank').textContent = t('clickBlank');
+      document.getElementById('txtKeyClick').textContent = t('keyClick');
+
+      document.getElementById('txtCreatedByAi').textContent = t('createdByAi');
+      document.getElementById('txtAuthorLabel').textContent = t('authorLabel');
+      document.getElementById('btnBackToTop').textContent = t('backToTop');
+
+      refreshStatusText();
+    }
 
     // --- 1. Trạng thái cấu hình mặc định & Lưu trữ localStorage ---
     const STORAGE_KEY = 'noirflash_prefs_v1';
@@ -573,7 +1770,7 @@
           return { ...defaultConfig, ...JSON.parse(saved) };
         }
       } catch (err) {
-        console.warn('Không thể đọc cấu hình đã lưu:', err);
+        console.warn('Config load warning:', err);
       }
       return { ...defaultConfig };
     }
@@ -581,9 +1778,7 @@
     function saveConfig() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
-      } catch (err) {
-        // Bỏ qua nếu trình duyệt chặn localStorage
-      }
+      } catch (err) {}
     }
 
     // --- 2. Tham chiếu DOM ---
@@ -594,6 +1789,7 @@
     const aboutSection = document.getElementById('aboutSection');
     const btnBackToTop = document.getElementById('btnBackToTop');
     const toastContainer = document.getElementById('toastContainer');
+    const langSelect = document.getElementById('langSelect');
 
     const statusDot = document.getElementById('statusDot');
     const statusText = document.getElementById('statusText');
@@ -648,12 +1844,11 @@
     let freqData = null;
 
     let inputMode = 'none'; // 'none' | 'tab' | 'mic' | 'demo'
-    let flashIntensity = 0; // Cường độ sáng hiện tại (0 -> 1)
+    let flashIntensity = 0;
     let lastBassHitTime = 0;
     let isPanelHidden = false;
     let cursorTimer = null;
 
-    // Màu động cho chế độ Auto RGB
     const vibrantPalette = [
       '#ff1e42', '#00f0ff', '#a855f7', '#22c55e',
       '#facc15', '#ec4899', '#3b82f6', '#ff6b00'
@@ -687,7 +1882,7 @@
       }, duration);
     }
 
-    // --- 5. Khởi tạo & Resize Canvas sắc nét cho màn hình Retina ---
+    // --- 5. Khởi tạo & Resize Canvas ---
     let canvasWidth = window.innerWidth;
     let canvasHeight = window.innerHeight;
 
@@ -704,6 +1899,29 @@
     resizeCanvas();
 
     // --- 6. Xử lý âm thanh (Web Audio API) ---
+    function refreshStatusText() {
+      statusDot.className = 'inline-block w-2 h-2 rounded-full shrink-0 ';
+      if (currentStatusState === 'tab') {
+        statusText.textContent = t('statusTab');
+        statusDot.className += 'bg-emerald-400 shadow-[0_0_8px_#34d399]';
+      } else if (currentStatusState === 'mic') {
+        statusText.textContent = t('statusMicPrefix') + currentMicLabel;
+        statusDot.className += 'bg-emerald-400 shadow-[0_0_8px_#34d399]';
+      } else if (currentStatusState === 'demo') {
+        statusText.textContent = t('statusDemo');
+        statusDot.className += 'bg-amber-400 shadow-[0_0_8px_#fbbf24]';
+      } else {
+        statusText.textContent = t('statusIdle');
+        statusDot.className += 'bg-zinc-500';
+      }
+    }
+
+    function setStatusState(state, micLabel = '') {
+      currentStatusState = state;
+      currentMicLabel = micLabel;
+      refreshStatusText();
+    }
+
     function stopCurrentAudio() {
       if (activeStream) {
         activeStream.getTracks().forEach((track) => track.stop());
@@ -715,7 +1933,7 @@
       }
       inputMode = 'none';
       demoDot.classList.add('hidden');
-      updateStatusUI('Chưa kết nối âm thanh', 'idle');
+      setStatusState('idle');
     }
 
     function ensureAudioContext() {
@@ -729,27 +1947,14 @@
       if (!analyser) {
         analyser = audioCtx.createAnalyser();
         analyser.fftSize = 1024;
-        analyser.smoothingTimeConstant = 0.25; // Phản hồi nhanh cho nhịp bass
+        analyser.smoothingTimeConstant = 0.25;
         freqData = new Uint8Array(analyser.frequencyBinCount);
       }
     }
 
-    function updateStatusUI(text, state) {
-      statusText.textContent = text;
-      statusDot.className = 'inline-block w-2 h-2 rounded-full ';
-      if (state === 'active') {
-        statusDot.className += 'bg-emerald-400 shadow-[0_0_8px_#34d399]';
-      } else if (state === 'demo') {
-        statusDot.className += 'bg-amber-400 shadow-[0_0_8px_#fbbf24]';
-      } else {
-        statusDot.className += 'bg-zinc-500';
-      }
-    }
-
-    // 6A. Bắt nhạc từ Tab / Màn hình (Chrome/Edge)
     async function startTabAudio() {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
-        showToast('Trình duyệt này không hỗ trợ bắt âm thanh Tab. Hãy dùng Chrome hoặc Edge.', 'error', 4500);
+        showToast(t('toastNoTabSupport'), 'error', 4500);
         return;
       }
 
@@ -764,11 +1969,10 @@
         });
 
         const audioTracks = stream.getAudioTracks();
-        // Tắt ngay track video để tiết kiệm tối đa CPU/GPU
         stream.getVideoTracks().forEach((track) => track.stop());
 
         if (!audioTracks || audioTracks.length === 0) {
-          showToast('Chưa có âm thanh! Hãy nhớ tick ô "Chia sẻ âm thanh tab" (Share tab audio) khi chọn.', 'error', 5000);
+          showToast(t('toastNoTabAudio'), 'error', 5000);
           return;
         }
 
@@ -781,25 +1985,23 @@
 
         inputMode = 'tab';
         deviceSelectWrap.classList.add('hidden');
-        updateStatusUI('Đang bắt nhạc từ Tab / Màn hình', 'active');
-        showToast('Đã kết nối âm thanh từ Tab thành công!', 'success');
+        setStatusState('tab');
+        showToast(t('toastTabConnected'), 'success');
 
-        // Tự động cập nhật nếu người dùng bấm Dừng chia sẻ trên thanh trình duyệt
         audioTracks[0].onended = () => {
           stopCurrentAudio();
-          showToast('Đã dừng chia sẻ âm thanh Tab.', 'info');
+          showToast(t('toastTabStopped'), 'info');
         };
       } catch (err) {
         if (err.name !== 'NotAllowedError') {
-          showToast('Không thể bắt âm thanh Tab: ' + err.message, 'error');
+          showToast(t('toastTabError') + err.message, 'error');
         }
       }
     }
 
-    // 6B. Bắt nhạc từ Micro hoặc BlackHole 2ch (MacBook)
     async function startMicAudio(selectedDeviceId = null) {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast('Trình duyệt không hỗ trợ truy cập Micro.', 'error');
+        showToast(t('toastNoMicSupport'), 'error');
         return;
       }
 
@@ -826,11 +2028,11 @@
         await populateAudioDevices(selectedDeviceId);
         deviceSelectWrap.classList.remove('hidden');
 
-        const activeTrackLabel = stream.getAudioTracks()[0]?.label || 'Micro / BlackHole';
-        updateStatusUI('Đang thu: ' + activeTrackLabel, 'active');
-        showToast('Đã kết nối: ' + activeTrackLabel, 'success');
+        const activeTrackLabel = stream.getAudioTracks()[0]?.label || 'Microphone / BlackHole';
+        setStatusState('mic', activeTrackLabel);
+        showToast(t('toastMicConnected') + activeTrackLabel, 'success');
       } catch (err) {
-        showToast('Không thể mở Micro/BlackHole. Hãy cấp quyền Micro cho trình duyệt.', 'error', 4500);
+        showToast(t('toastMicError'), 'error', 4500);
       }
     }
 
@@ -843,39 +2045,34 @@
         audioInputs.forEach((device, idx) => {
           const opt = document.createElement('option');
           opt.value = device.deviceId;
-          opt.textContent = device.label || `Thiết bị âm thanh ${idx + 1}`;
+          opt.textContent = device.label || `${t('defaultDevicePrefix')}${idx + 1}`;
           if (currentId && device.deviceId === currentId) {
             opt.selected = true;
           }
           audioDeviceSelect.appendChild(opt);
         });
-      } catch (err) {
-        console.warn('Lỗi lấy danh sách thiết bị âm thanh:', err);
-      }
+      } catch (err) {}
     }
 
-    // 6C. Chế độ chạy thử nhịp (Demo 128 BPM)
     function toggleDemoMode() {
       if (inputMode === 'demo') {
         stopCurrentAudio();
-        showToast('Đã tắt chế độ chạy thử.', 'info');
+        showToast(t('toastDemoOff'), 'info');
       } else {
         stopCurrentAudio();
         inputMode = 'demo';
         deviceSelectWrap.classList.add('hidden');
         demoDot.classList.remove('hidden');
-        updateStatusUI('Đang chạy thử nhịp Bass (128 BPM)', 'demo');
-        showToast('Đang chạy thử nhịp Bass 128 BPM — Hãy thử đổi màu & kiểu viền!', 'info');
+        setStatusState('demo');
+        showToast(t('toastDemoOn'), 'info');
       }
     }
 
     // --- 7. Tính toán mức Bass (30Hz - 180Hz) ---
     function getBassLevel(now) {
       if (inputMode === 'demo') {
-        // Tạo xung nhịp 128 BPM (mỗi phách ~468.75ms) có độ nảy như tiếng kick drum
         const beatMs = 60000 / 128;
         const phase = (now % beatMs) / beatMs;
-        // Xung nhọn đầu phách rồi giảm nhanh theo hàm mũ
         const pulse = Math.pow(Math.max(0, 1 - phase * 3.2), 2.4);
         const raw = pulse * 85 + 6;
         return Math.min(100, raw * config.gain * 0.75);
@@ -886,7 +2083,6 @@
         const sampleRate = audioCtx.sampleRate || 48000;
         const binHz = sampleRate / analyser.fftSize;
 
-        // Tập trung dải trầm ~30Hz đến 180Hz
         const startBin = Math.max(1, Math.floor(30 / binHz));
         const endBin = Math.min(freqData.length - 1, Math.ceil(180 / binHz));
 
@@ -901,7 +2097,6 @@
         }
 
         const avg = count > 0 ? sum / count : 0;
-        // Kết hợp 60% trung bình + 40% đỉnh để bắt tiếng đập kick sắc nét
         const combined = (avg * 0.6 + peak * 0.4) / 255;
         return Math.min(100, combined * 100 * config.gain);
       }
@@ -926,13 +2121,11 @@
     function renderLoop(now) {
       const bassLevel = getBassLevel(now);
 
-      // Cập nhật thanh đo Bass khi bảng điều khiển đang mở
       if (!isPanelHidden) {
         bassMeterFill.style.width = `${bassLevel.toFixed(1)}%`;
         bassValueText.textContent = Math.round(bassLevel);
       }
 
-      // Kiểm tra vượt ngưỡng Bass để kích hoạt chớp
       const isHit = bassLevel >= config.threshold && bassLevel > 2;
       if (isHit) {
         const overRatio = Math.min(1, 0.55 + ((bassLevel - config.threshold) / Math.max(15, 100 - config.threshold)) * 0.45);
@@ -940,7 +2133,6 @@
           flashIntensity = overRatio;
         }
 
-        // Đổi màu RGB nếu đang bật chế độ Tự đổi màu (chống đổi quá dồn dập trong 160ms)
         if (config.autoRgb && now - lastBassHitTime > 160) {
           rgbIndex1 = (rgbIndex1 + 1 + Math.floor(Math.random() * 2)) % vibrantPalette.length;
           rgbIndex2 = (rgbIndex1 + 3) % vibrantPalette.length;
@@ -954,7 +2146,6 @@
           hitIndicator.classList.add('text-black', 'bg-white');
         }
       } else {
-        // Giảm sáng mượt mà theo hệ số Decay
         flashIntensity *= config.decay;
         if (flashIntensity < 0.004) flashIntensity = 0;
 
@@ -964,11 +2155,9 @@
         }
       }
 
-      // Vẽ màu nền
       ctx.fillStyle = config.bgColor;
       ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-      // Vẽ hiệu ứng chớp đèn
       const effectiveAlpha = Math.min(1, flashIntensity * (config.brightness / 100));
       if (effectiveAlpha > 0.003) {
         const c1 = config.autoRgb ? currentRgb1 : config.flashColor1;
@@ -997,7 +2186,6 @@
       if (config.style === 'edges-lr') {
         const spread = w * edgeRatio;
 
-        // Viền trái (sáng rực ở mép rồi tỏa mượt vào trong)
         const gradLeft = ctx.createLinearGradient(0, 0, spread, 0);
         gradLeft.addColorStop(0, hexToRgba(color1, alpha));
         gradLeft.addColorStop(0.28, hexToRgba(color1, alpha * 0.72));
@@ -1005,7 +2193,6 @@
         ctx.fillStyle = gradLeft;
         ctx.fillRect(0, 0, spread, h);
 
-        // Viền phải
         const gradRight = ctx.createLinearGradient(w, 0, w - spread, 0);
         gradRight.addColorStop(0, hexToRgba(color2, alpha));
         gradRight.addColorStop(0.28, hexToRgba(color2, alpha * 0.72));
@@ -1015,7 +2202,6 @@
       } else if (config.style === 'edges-tb') {
         const spread = h * edgeRatio;
 
-        // Viền trên
         const gradTop = ctx.createLinearGradient(0, 0, 0, spread);
         gradTop.addColorStop(0, hexToRgba(color1, alpha));
         gradTop.addColorStop(0.28, hexToRgba(color1, alpha * 0.72));
@@ -1023,7 +2209,6 @@
         ctx.fillStyle = gradTop;
         ctx.fillRect(0, 0, w, spread);
 
-        // Viền dưới
         const gradBottom = ctx.createLinearGradient(0, h, 0, h - spread);
         gradBottom.addColorStop(0, hexToRgba(color2, alpha));
         gradBottom.addColorStop(0.28, hexToRgba(color2, alpha * 0.72));
@@ -1034,32 +2219,27 @@
         const spreadX = w * (edgeRatio * 0.75);
         const spreadY = h * (edgeRatio * 0.75);
 
-        // Dùng chế độ hòa trộn sáng để 4 góc giao nhau mượt đẹp
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
 
-        // Trái
         const gL = ctx.createLinearGradient(0, 0, spreadX, 0);
         gL.addColorStop(0, hexToRgba(color1, alpha * 0.9));
         gL.addColorStop(1, hexToRgba(color1, 0));
         ctx.fillStyle = gL;
         ctx.fillRect(0, 0, spreadX, h);
 
-        // Phải
         const gR = ctx.createLinearGradient(w, 0, w - spreadX, 0);
         gR.addColorStop(0, hexToRgba(color2, alpha * 0.9));
         gR.addColorStop(1, hexToRgba(color2, 0));
         ctx.fillStyle = gR;
         ctx.fillRect(w - spreadX, 0, spreadX, h);
 
-        // Trên
         const gT = ctx.createLinearGradient(0, 0, 0, spreadY);
         gT.addColorStop(0, hexToRgba(color1, alpha * 0.9));
         gT.addColorStop(1, hexToRgba(color1, 0));
         ctx.fillStyle = gT;
         ctx.fillRect(0, 0, w, spreadY);
 
-        // Dưới
         const gB = ctx.createLinearGradient(0, h, 0, h - spreadY);
         gB.addColorStop(0, hexToRgba(color2, alpha * 0.9));
         gB.addColorStop(1, hexToRgba(color2, 0));
@@ -1072,7 +2252,6 @@
 
     // --- 10. Đồng bộ giao diện với Config ---
     function syncUIFromConfig() {
-      // Kiểu chớp
       styleButtons.forEach((btn) => {
         const active = btn.dataset.style === config.style;
         btn.className = `style-btn px-3 py-2.5 rounded-xl text-xs font-medium border transition text-left flex items-center gap-2 ${
@@ -1088,7 +2267,6 @@
       dualColorLabel.style.opacity = isFullscreenStyle ? '0.4' : '1';
       chkDualColor.disabled = isFullscreenStyle;
 
-      // Màu sắc
       colorFlash1.value = config.flashColor1;
       colorFlash1Hex.textContent = config.flashColor1.toUpperCase();
       colorFlash2.value = config.flashColor2;
@@ -1100,7 +2278,6 @@
       chkAutoRgb.checked = config.autoRgb;
       colorFlash2Wrap.classList.toggle('hidden', !config.dualColor || isFullscreenStyle);
 
-      // Sliders
       sliderThreshold.value = config.threshold;
       valThreshold.textContent = `${config.threshold}%`;
       thresholdBadge.textContent = config.threshold;
@@ -1120,6 +2297,10 @@
     }
 
     // --- 11. Gắn sự kiện tương tác ---
+    langSelect.addEventListener('change', (e) => {
+      applyLanguage(e.target.value);
+    });
+
     btnTabAudio.addEventListener('click', startTabAudio);
     btnMicAudio.addEventListener('click', () => startMicAudio(audioDeviceSelect.value || null));
     btnDemoMode.addEventListener('click', toggleDemoMode);
@@ -1130,7 +2311,6 @@
       }
     });
 
-    // Chọn kiểu chớp
     styleButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         config.style = btn.dataset.style;
@@ -1139,7 +2319,6 @@
       });
     });
 
-    // Chọn màu chớp & nền
     colorFlash1.addEventListener('input', (e) => {
       config.flashColor1 = e.target.value;
       config.autoRgb = false;
@@ -1160,7 +2339,6 @@
       syncUIFromConfig();
     });
 
-    // Bảng màu nhanh cho màu chớp
     document.querySelectorAll('#flashSwatches button').forEach((btn) => {
       btn.addEventListener('click', () => {
         config.flashColor1 = btn.dataset.color;
@@ -1170,7 +2348,6 @@
       });
     });
 
-    // Bảng màu nhanh cho màu nền
     document.querySelectorAll('#bgSwatches button').forEach((btn) => {
       btn.addEventListener('click', () => {
         config.bgColor = btn.dataset.bg;
@@ -1191,7 +2368,6 @@
       syncUIFromConfig();
     });
 
-    // Sliders
     sliderThreshold.addEventListener('input', (e) => {
       config.threshold = Number(e.target.value);
       saveConfig();
@@ -1222,7 +2398,6 @@
       syncUIFromConfig();
     });
 
-    // Kéo trực tiếp trên thanh đo Bass để chỉnh ngưỡng nhanh
     let isDraggingMeter = false;
     function updateThresholdFromPointer(clientX) {
       const rect = bassMeterTrack.getBoundingClientRect();
@@ -1271,7 +2446,7 @@
 
       if (hidden) {
         window.scrollTo(0, 0);
-        showToast('Nhấn H hoặc chạm màn hình để hiện lại bảng chỉnh', 'info', 2500);
+        showToast(t('toastPanelHidden'), 'info', 2500);
         scheduleCursorHide();
       } else {
         clearTimeout(cursorTimer);
@@ -1293,16 +2468,14 @@
 
     btnHidePanel.addEventListener('click', () => setPanelHidden(true));
 
-    // Nhấn vào vùng sân khấu trống để ẩn/hiện bảng điều khiển
     canvas.addEventListener('click', () => {
       setPanelHidden(!isPanelHidden);
     });
 
-    // Toàn màn hình
     function toggleFullscreen() {
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen?.().catch(() => {
-          showToast('Không thể bật toàn màn hình tự động.', 'error');
+          showToast(t('toastFullscreenErr'), 'error');
         });
       } else {
         document.exitFullscreen?.();
@@ -1311,7 +2484,6 @@
 
     btnFullscreen.addEventListener('click', toggleFullscreen);
 
-    // Phím tắt tiện dụng cho 2 màn hình: F (Fullscreen), H / Space (Ẩn/Hiện bảng)
     window.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
 
@@ -1325,6 +2497,7 @@
     });
 
     // --- 13. Khởi chạy ---
+    applyLanguage(currentLang);
     syncUIFromConfig();
     window.onload = function () {
       resizeCanvas();
