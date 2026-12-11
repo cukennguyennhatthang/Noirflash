@@ -1,4 +1,4 @@
-[readme_noirflash_english.md](https://github.com/user-attachments/files/36219764/readme_noirflash_english.md)
+
 # ⚡ Noirflash
 
 **Noirflash** is a lightweight web application that turns your laptop or MacBook screen into a real-time bass-reactive light visualizer. Specially optimized for **dual-monitor setups**: play music on your secondary screen while running a 100% clean, distraction-free light show on your main display—no heavy software installation required.
