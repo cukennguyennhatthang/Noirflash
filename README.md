@@ -1,67 +1,92 @@
+<div align="center">
 
-# ⚡ Noirflash
+  <a href="https://cukennguyennhatthang.github.io/Noirflash/">
+    <img src="logo.png" alt="Noirflash Logo" width="160" />
+  </a>
 
-**Noirflash** is a lightweight web application that turns your laptop or MacBook screen into a real-time bass-reactive light visualizer. Specially optimized for **dual-monitor setups**: play music on your secondary screen while running a 100% clean, distraction-free light show on your main display—no heavy software installation required.
+  <h1>Noirflash</h1>
+
+  <p>
+    <strong>Real-time bass-reactive screen light visualizer for dual-monitor setups.<br/>
+    15 languages, unlimited colors, zero installation.</strong>
+  </p>
+
+  <p>
+    <a href="https://cukennguyennhatthang.github.io/Noirflash/">
+      <img src="https://img.shields.io/badge/Live_App-Open_Noirflash-ffffff?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=18181b" alt="Open Noirflash" />
+    </a>
+    <a href="https://github.com/cukennguyennhatthang/Noirflash/stargazers">
+      <img src="https://img.shields.io/github/stars/cukennguyennhatthang/Noirflash?style=for-the-badge&logo=github&color=6366f1&labelColor=18181b" alt="GitHub Stars" />
+    </a>
+    <a href="https://github.com/cukennguyennhatthang/Noirflash/network/members">
+      <img src="https://img.shields.io/github/forks/cukennguyennhatthang/Noirflash?style=for-the-badge&color=a855f7&labelColor=18181b" alt="GitHub Forks" />
+    </a>
+    <br/>
+    <img src="https://img.shields.io/badge/Platforms-Web%20%C2%B7%20macOS%20%C2%B7%20Windows-10b981?style=for-the-badge&labelColor=18181b" alt="Platforms" />
+    <img src="https://img.shields.io/badge/Languages-15-06b6d4?style=for-the-badge&labelColor=18181b" alt="15 Languages" />
+    <a href="https://www.tiktok.com/@nnt.nw">
+      <img src="https://img.shields.io/badge/TikTok-@nnt.nw-000000?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok @nnt.nw" />
+    </a>
+  </p>
+
+  <p>
+    <a href="#features"><strong>Features</strong></a> &nbsp;•&nbsp;
+    <a href="#getting-started"><strong>Getting Started</strong></a> &nbsp;•&nbsp;
+    <a href="#shortcuts"><strong>Shortcuts</strong></a> &nbsp;•&nbsp;
+    <a href="#eye-comfort-tips"><strong>Tips</strong></a>
+  </p>
+
+</div>
 
 ---
 
-## ✨ Key Features
+<!--
+## Preview
 
-- **Flexible Audio Capture (No App Required):**
-  - Capture audio directly from a **Browser Tab / Screen** (Google Chrome, Microsoft Edge).
-  - Capture via **Microphone** or virtual audio driver **BlackHole 2ch** on macOS (ideal for standalone apps like Spotify, Apple Music, etc.).
-  - Built-in **128 BPM Demo Mode** to preview lighting effects instantly.
-- **Unlimited Color Customization:**
-  - Freely pick any flash color and background color.
-  - **Dual Color Mode** for symmetrical two-tone edge lighting.
-  - **Auto RGB Mode** that dynamically shifts colors on every strong bass hit.
-- **4 Lighting Styles:**
-  - `Left - Right Edges` (Default)
-  - `Top - Bottom Edges`
-  - `4-Side Frame`
-  - `Fullscreen`
-- **Real-Time Fine-Tuning:**
-  - Live bass level meter with a draggable **Bass Threshold** marker.
-  - Adjustable **Sensitivity (Gain)**, **Fade Smoothness (Decay)**, **Edge Width**, and **Max Brightness**.
-  - Automatically saves your preferences locally (`localStorage`).
-- **Clean Presentation Mode:**
-  - Hides the control panel, locks page scrolling, and automatically hides the mouse cursor after 2 seconds of inactivity.
+| <img src="preview-1.png" alt="Dual-Edge Mode" /> | <img src="preview-2.png" alt="Control Panel" /> |
+| :---: | :---: |
+| **Dual-Edge Bass Lighting** | **Control Panel** |
+-->
+
+## Features
+
+- **Direct Audio Capture (Zero Installation):** Capture audio directly from a **Browser Tab / Screen** (Chrome, Edge), **Microphone**, or virtual audio driver **`BlackHole 2ch`** on macOS — plus a built-in **128 BPM Demo Mode** for instant testing.
+- **Unlimited Color Customization:** Freely pick any flash and background color, enable **Dual Color Mode** for symmetrical two-tone edges, or turn on **Auto RGB** to shift colors dynamically on every strong bass hit.
+- **4 Lighting Layouts:** Switch seamlessly between **Left–Right Edges**, **Top–Bottom Edges**, **4-Side Frame**, and **Fullscreen Flash**.
+- **Real-Time Fine-Tuning:** Live bass meter with a draggable **Bass Threshold** marker, plus **Sensitivity (Gain)**, **Fade Smoothness (Decay)**, **Edge Width**, and **Max Brightness** sliders. All preferences auto-save locally.
+- **Clean Presentation Mode:** Hide the entire interface and auto-hide the mouse cursor after 2 seconds for a 100% distraction-free light show.
+- **15 Languages Built-In:** Auto-detects browser language with instant switching (Vietnamese, English, Simplified/Traditional Chinese, Japanese, Korean, Spanish, French, German, Portuguese, Russian, Arabic RTL, Hindi, Thai, Indonesian).
 
 ---
 
-## 🚀 How to Use
+## Getting Started
 
-1. Open the web app in **Google Chrome** or **Microsoft Edge** on your main screen.
+1. Open **[Noirflash Live](https://cukennguyennhatthang.github.io/Noirflash/)** in **Google Chrome** or **Microsoft Edge**.
 2. Choose an audio source:
-   - **Capture from Tab / Screen:** Select the tab playing your music (YouTube, Spotify Web, SoundCloud, etc.) and make sure to check **"Share tab audio"**.
-   - **Micro / BlackHole:** Select your input device if playing music from a desktop app.
-   - **Demo Mode:** Quickly test colors and lighting styles with a simulated 128 BPM beat.
-3. Drag the white threshold marker on the **Live Bass Meter** so that only strong kick/bass hits trigger the flash.
-4. Press **`F`** for fullscreen and **`H`** (or **`Space`**) to hide the control panel.
+   - **Browser music (YouTube, Spotify Web, SoundCloud):** Click **Capture Tab / Screen Audio** and make sure to check **Share tab audio**.
+   - **Desktop apps on macOS (Spotify, Apple Music):** Route audio through **BlackHole 2ch**, then click **Microphone / BlackHole** and select it.
+   - **Quick test:** Click **Test Beat (Demo)** to preview lighting at 128 BPM.
+3. Drag the white threshold marker on the bass meter so only strong kick/bass hits trigger the flash.
+4. Press `F` to enter fullscreen and `H` to hide the control panel.
 
 ---
 
-## ⌨️ Keyboard Shortcuts
+## Shortcuts
 
-| Shortcut | Action |
+| Key | Action |
 | :--- | :--- |
-| `F` | Toggle fullscreen mode |
-| `H` or `Space` | Show / hide the control panel |
-| `Click empty area` | Toggle clean presentation mode |
+| `F` | Toggle Fullscreen |
+| `H` or `Space` | Show / Hide Control Panel |
+| `Click Canvas` | Toggle Clean Presentation Mode |
 
 ---
 
-## 💡 Eye-Comfort Tips for Dark Rooms
+## Eye-Comfort Tips
 
-For comfortable extended viewing in a dark room:
-- Lower **Max Brightness** to **50% – 70%**.
-- Increase **Fade Smoothness (Decay)** to **0.88 – 0.94** for a softer, ambient glow instead of harsh strobing.
-- Prefer **Left - Right Edges** or **Top - Bottom Edges** over **Fullscreen**.
+For dark rooms or extended listening sessions, lower **Max Brightness** to `50%–70%`, increase **Fade Smoothness** to `0.88–0.94`, and use **Left–Right Edges** for a softer ambient glow.
 
 ---
 
-## 👨‍💻 Author & Credits
-
-- **Created by AI**
-- **Author:** NNTW
-- **TikTok:** [@nnt.nw](https://www.tiktok.com/@nnt.nw)
+<div align="center">
+  <sub>Created with AI • Author: <strong>NNTW</strong> • <a href="https://www.tiktok.com/@nnt.nw">TikTok @nnt.nw</a></sub>
+</div>
