@@ -6,7 +6,7 @@
   <title>Noirflash — Đèn Chớp Theo Nhạc</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Inter & Noto Sans (hỗ trợ đa ngôn ngữ CJK / Ả Rập / Việt / Latin) -->
+  <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -219,7 +219,7 @@
           <div class="flex flex-wrap gap-2">
             <button
               id="btnTabAudio"
-              class="flex-1 min-w-[160px] px-3.5 py-2.5 rounded-xl bg-white text-black hover:bg-zinc-200 active:scale-[0.98] transition text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm"
+              class="flex-1 min-w-[155px] px-3.5 py-2.5 rounded-xl bg-white text-black hover:bg-zinc-200 active:scale-[0.98] transition text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm"
             >
               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -229,7 +229,7 @@
 
             <button
               id="btnMicAudio"
-              class="flex-1 min-w-[140px] px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.98] transition text-xs sm:text-sm font-medium text-white border border-white/10 flex items-center justify-center gap-2"
+              class="flex-1 min-w-[130px] px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.98] transition text-xs sm:text-sm font-medium text-white border border-white/10 flex items-center justify-center gap-2"
             >
               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
@@ -243,6 +243,18 @@
             >
               <span id="demoDot" class="w-2 h-2 rounded-full bg-emerald-400 hidden"></span>
               <span id="txtDemoMode">Chạy thử nhịp (Demo)</span>
+            </button>
+
+            <button
+              id="btnStopAudio"
+              disabled
+              class="px-3.5 py-2.5 rounded-xl bg-zinc-900/70 text-zinc-500 border border-white/10 opacity-45 cursor-not-allowed transition text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="5" width="14" height="14" rx="2.5" />
+              </svg>
+              <span id="txtStopAudio">Dừng</span>
+              <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-black/30 text-current border border-current/20">S</kbd>
             </button>
           </div>
 
@@ -492,7 +504,7 @@
       <!-- Bảng tóm tắt phím tắt nhanh -->
       <div class="p-4 rounded-xl bg-black/40 border border-white/10 flex flex-col gap-3">
         <span id="lblShortcuts" class="text-xs font-medium uppercase tracking-wider text-zinc-400">Phím tắt nhanh</span>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-zinc-300">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-zinc-300">
           <div class="flex items-center gap-2">
             <kbd class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">F</kbd>
             <span id="txtKeyF">Bật / tắt toàn màn hình</span>
@@ -502,6 +514,10 @@
             <span class="text-zinc-500">/</span>
             <kbd class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">Space</kbd>
             <span id="txtKeyH">Ẩn / hiện bảng chỉnh</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <kbd class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">S</kbd>
+            <span id="txtKeyS">Dừng đèn &amp; ngắt âm thanh</span>
           </div>
           <div class="flex items-center gap-2">
             <kbd id="kbdClickBlank" class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">Click trống</kbd>
@@ -565,6 +581,7 @@
         tabAudio: 'Bắt nhạc từ Tab / Màn hình',
         micAudio: 'Micro / BlackHole',
         demoMode: 'Chạy thử nhịp (Demo)',
+        stopAudio: 'Dừng',
         inputDevice: 'Thiết bị đầu vào:',
         defaultDevicePrefix: 'Thiết bị âm thanh ',
         liveBass: 'Nhịp Bass thực tế',
@@ -606,6 +623,7 @@
         shortcuts: 'Phím tắt nhanh',
         keyF: 'Bật / tắt toàn màn hình',
         keyH: 'Ẩn / hiện bảng chỉnh',
+        keyS: 'Dừng đèn & ngắt âm thanh',
         clickBlank: 'Click trống',
         keyClick: 'Trình chiếu sạch',
         createdByAi: 'Được tạo bởi AI',
@@ -621,6 +639,7 @@
         toastMicError: 'Không thể mở Micro/BlackHole. Hãy cấp quyền Micro cho trình duyệt.',
         toastDemoOff: 'Đã tắt chế độ chạy thử.',
         toastDemoOn: 'Đang chạy thử nhịp Bass 128 BPM — Hãy thử đổi màu & kiểu viền!',
+        toastStopped: 'Đã dừng đèn chớp và ngắt kết nối âm thanh.',
         toastPanelHidden: 'Nhấn H hoặc chạm màn hình để hiện lại bảng chỉnh',
         toastFullscreenErr: 'Không thể bật toàn màn hình tự động.'
       },
@@ -637,6 +656,7 @@
         tabAudio: 'Capture Tab / Screen Audio',
         micAudio: 'Microphone / BlackHole',
         demoMode: 'Test Beat (Demo)',
+        stopAudio: 'Stop',
         inputDevice: 'Input Device:',
         defaultDevicePrefix: 'Audio Input ',
         liveBass: 'Live Bass Level',
@@ -678,6 +698,7 @@
         shortcuts: 'Keyboard Shortcuts',
         keyF: 'Toggle fullscreen',
         keyH: 'Show / hide control panel',
+        keyS: 'Stop lighting & audio',
         clickBlank: 'Click Canvas',
         keyClick: 'Clean presentation mode',
         createdByAi: 'Created by AI',
@@ -693,6 +714,7 @@
         toastMicError: 'Unable to access Microphone/BlackHole. Please allow microphone permission.',
         toastDemoOff: 'Demo mode stopped.',
         toastDemoOn: 'Running 128 BPM Bass Demo — Try changing colors & edge styles!',
+        toastStopped: 'Lighting stopped and audio disconnected.',
         toastPanelHidden: 'Press H or click anywhere to show controls again',
         toastFullscreenErr: 'Unable to enter fullscreen automatically.'
       },
@@ -709,6 +731,7 @@
         tabAudio: '捕获标签页 / 屏幕音频',
         micAudio: '麦克风 / BlackHole',
         demoMode: '节拍演示 (Demo)',
+        stopAudio: '停止',
         inputDevice: '输入设备:',
         defaultDevicePrefix: '音频输入设备 ',
         liveBass: '实时低音强度',
@@ -750,6 +773,7 @@
         shortcuts: '快捷键',
         keyF: '切换全屏模式',
         keyH: '显示 / 隐藏控制面板',
+        keyS: '停止灯光并断开音频',
         clickBlank: '点击空白处',
         keyClick: '纯净演示模式',
         createdByAi: '由 AI 创建',
@@ -765,6 +789,7 @@
         toastMicError: '无法打开麦克风/BlackHole，请授予麦克风权限。',
         toastDemoOff: '已关闭演示模式。',
         toastDemoOn: '正在运行 128 BPM 低音演示 — 试试切换颜色和边框样式！',
+        toastStopped: '已停止闪光并断开音频。',
         toastPanelHidden: '按 H 键或点击屏幕任意位置重新显示控制面板',
         toastFullscreenErr: '无法自动进入全屏模式。'
       },
@@ -781,6 +806,7 @@
         tabAudio: '擷取分頁 / 螢幕音訊',
         micAudio: '麥克風 / BlackHole',
         demoMode: '節拍測試 (Demo)',
+        stopAudio: '停止',
         inputDevice: '輸入裝置:',
         defaultDevicePrefix: '音訊輸入裝置 ',
         liveBass: '即時低音強度',
@@ -822,6 +848,7 @@
         shortcuts: '快捷鍵',
         keyF: '切換全螢幕',
         keyH: '顯示 / 隱藏控制面板',
+        keyS: '停止燈光並中斷音訊',
         clickBlank: '點擊空白處',
         keyClick: '純淨展示模式',
         createdByAi: '由 AI 建立',
@@ -837,6 +864,7 @@
         toastMicError: '無法開啟麥克風/BlackHole，請允許麥克風權限。',
         toastDemoOff: '已關閉測試模式。',
         toastDemoOn: '正在執行 128 BPM 低音測試 — 試試切換顏色與邊框樣式！',
+        toastStopped: '已停止閃光並中斷音訊連線。',
         toastPanelHidden: '按 H 鍵或點擊畫面任意處重新顯示控制面板',
         toastFullscreenErr: '無法自動進入全螢幕。'
       },
@@ -853,6 +881,7 @@
         tabAudio: 'タブ / 画面の音声を取得',
         micAudio: 'マイク / BlackHole',
         demoMode: 'ビートテスト (Demo)',
+        stopAudio: '停止',
         inputDevice: '入力デバイス:',
         defaultDevicePrefix: 'オーディオ入力 ',
         liveBass: 'リアルタイム低音レベル',
@@ -894,6 +923,7 @@
         shortcuts: 'ショートカットキー',
         keyF: '全画面表示の切替',
         keyH: '操作パネルの表示 / 非表示',
+        keyS: '発光と音声を停止',
         clickBlank: '背景クリック',
         keyClick: 'クリーン表示モード',
         createdByAi: 'AI により作成',
@@ -909,6 +939,7 @@
         toastMicError: 'マイク/BlackHoleを開けません。マイクの権限を許可してください。',
         toastDemoOff: 'デモモードを停止しました。',
         toastDemoOn: '128 BPM ベースデモ再生中 — 色やエッジスタイルを変更してみてください！',
+        toastStopped: '発光を停止し、音声接続を解除しました。',
         toastPanelHidden: 'Hキーまたは画面タップで操作パネルを再表示します',
         toastFullscreenErr: '全画面表示に自動で切り替えられませんでした。'
       },
@@ -925,6 +956,7 @@
         tabAudio: '탭 / 화면 오디오 캡처',
         micAudio: '마이크 / BlackHole',
         demoMode: '비트 테스트 (Demo)',
+        stopAudio: '정지',
         inputDevice: '입력 장치:',
         defaultDevicePrefix: '오디오 입력 ',
         liveBass: '실시간 베이스 레벨',
@@ -966,6 +998,7 @@
         shortcuts: '단축키',
         keyF: '전체 화면 전환',
         keyH: '제어 패널 표시 / 숨기기',
+        keyS: '조명 및 오디오 정지',
         clickBlank: '빈 화면 클릭',
         keyClick: '깔끔한 프레젠테이션 모드',
         createdByAi: 'AI로 제작됨',
@@ -981,6 +1014,7 @@
         toastMicError: '마이크/BlackHole을 열 수 없습니다. 마이크 권한을 허용해 주세요.',
         toastDemoOff: '데모 모드가 중지되었습니다.',
         toastDemoOn: '128 BPM 베이스 데모 실행 중 — 색상과 테두리 스타일을 바꿔보세요!',
+        toastStopped: '조명이 정지되고 오디오 연결이 해제되었습니다.',
         toastPanelHidden: 'H 키를 누르거나 화면을 터치하면 패널이 다시 나타납니다',
         toastFullscreenErr: '자동으로 전체 화면을 켤 수 없습니다.'
       },
@@ -997,6 +1031,7 @@
         tabAudio: 'Capturar audio de Pestaña / Pantalla',
         micAudio: 'Micrófono / BlackHole',
         demoMode: 'Probar ritmo (Demo)',
+        stopAudio: 'Detener',
         inputDevice: 'Dispositivo de entrada:',
         defaultDevicePrefix: 'Entrada de audio ',
         liveBass: 'Nivel de bajos en vivo',
@@ -1038,6 +1073,7 @@
         shortcuts: 'Atajos de teclado',
         keyF: 'Activar / salir de pantalla completa',
         keyH: 'Mostrar / ocultar panel',
+        keyS: 'Detener luz y audio',
         clickBlank: 'Clic en fondo',
         keyClick: 'Modo presentación limpio',
         createdByAi: 'Creado por IA',
@@ -1053,6 +1089,7 @@
         toastMicError: 'No se pudo abrir Micrófono/BlackHole. Concede permisos de micrófono.',
         toastDemoOff: 'Modo demo desactivado.',
         toastDemoOn: 'Ejecutando Demo de 128 BPM — ¡Prueba cambiar colores y bordes!',
+        toastStopped: 'Iluminación detenida y audio desconectado.',
         toastPanelHidden: 'Pulsa H o toca la pantalla para volver a ver los controles',
         toastFullscreenErr: 'No se pudo activar pantalla completa automáticamente.'
       },
@@ -1069,6 +1106,7 @@
         tabAudio: 'Capturer l’audio Onglet / Écran',
         micAudio: 'Microphone / BlackHole',
         demoMode: 'Tester le rythme (Démo)',
+        stopAudio: 'Arrêter',
         inputDevice: 'Périphérique d’entrée :',
         defaultDevicePrefix: 'Entrée audio ',
         liveBass: 'Niveau de basses en direct',
@@ -1110,6 +1148,7 @@
         shortcuts: 'Raccourcis clavier',
         keyF: 'Activer / quitter le plein écran',
         keyH: 'Afficher / masquer le panneau',
+        keyS: 'Arrêter la lumière et l’audio',
         clickBlank: 'Clic sur le fond',
         keyClick: 'Mode présentation épuré',
         createdByAi: 'Créé par IA',
@@ -1125,6 +1164,7 @@
         toastMicError: 'Impossible d’ouvrir le Micro/BlackHole. Autorisez l’accès au microphone.',
         toastDemoOff: 'Mode démo désactivé.',
         toastDemoOn: 'Démo Basses 128 BPM active — Essayez de changer les couleurs !',
+        toastStopped: 'Éclairage arrêté et audio déconnecté.',
         toastPanelHidden: 'Appuyez sur H ou cliquez sur l’écran pour réafficher les réglages',
         toastFullscreenErr: 'Impossible de passer en plein écran automatiquement.'
       },
@@ -1141,6 +1181,7 @@
         tabAudio: 'Tab- / Bildschirmaudio erfassen',
         micAudio: 'Mikrofon / BlackHole',
         demoMode: 'Beat testen (Demo)',
+        stopAudio: 'Stopp',
         inputDevice: 'Eingabegerät:',
         defaultDevicePrefix: 'Audioeingang ',
         liveBass: 'Live-Basspegel',
@@ -1182,6 +1223,7 @@
         shortcuts: 'Tastenkürzel',
         keyF: 'Vollbild umschalten',
         keyH: 'Steuerfeld ein- / ausblenden',
+        keyS: 'Licht & Audio stoppen',
         clickBlank: 'Hintergrund klicken',
         keyClick: 'Sauberer Präsentationsmodus',
         createdByAi: 'Erstellt mit KI',
@@ -1197,6 +1239,7 @@
         toastMicError: 'Mikrofon/BlackHole konnte nicht geöffnet werden. Bitte Berechtigung erteilen.',
         toastDemoOff: 'Demomodus beendet.',
         toastDemoOn: '128 BPM Bass-Demo läuft — Probiere Farben & Ränder aus!',
+        toastStopped: 'Licht gestoppt und Audio getrennt.',
         toastPanelHidden: 'Drücke H oder klicke auf den Bildschirm, um das Menü anzuzeigen',
         toastFullscreenErr: 'Vollbild konnte nicht automatisch aktiviert werden.'
       },
@@ -1213,6 +1256,7 @@
         tabAudio: 'Capturar áudio da Aba / Tela',
         micAudio: 'Microfone / BlackHole',
         demoMode: 'Testar batida (Demo)',
+        stopAudio: 'Parar',
         inputDevice: 'Dispositivo de entrada:',
         defaultDevicePrefix: 'Entrada de áudio ',
         liveBass: 'Nível de graves ao vivo',
@@ -1254,6 +1298,7 @@
         shortcuts: 'Atalhos de teclado',
         keyF: 'Alternar tela cheia',
         keyH: 'Mostrar / ocultar painel',
+        keyS: 'Parar luz e áudio',
         clickBlank: 'Clicar no fundo',
         keyClick: 'Modo apresentação limpo',
         createdByAi: 'Criado por IA',
@@ -1269,6 +1314,7 @@
         toastMicError: 'Não foi possível abrir Microfone/BlackHole. Permita o acesso ao microfone.',
         toastDemoOff: 'Modo demo desativado.',
         toastDemoOn: 'Executando Demo de 128 BPM — Experimente mudar cores e bordas!',
+        toastStopped: 'Iluminação parada e áudio desconectado.',
         toastPanelHidden: 'Pressione H ou toque na tela para mostrar os controles novamente',
         toastFullscreenErr: 'Não foi possível ativar a tela cheia automaticamente.'
       },
@@ -1285,6 +1331,7 @@
         tabAudio: 'Захват звука вкладки / экрана',
         micAudio: 'Микрофон / BlackHole',
         demoMode: 'Тест ритма (Демо)',
+        stopAudio: 'Стоп',
         inputDevice: 'Устройство ввода:',
         defaultDevicePrefix: 'Аудиовход ',
         liveBass: 'Уровень басов',
@@ -1326,6 +1373,7 @@
         shortcuts: 'Горячие клавиши',
         keyF: 'Полноэкранный режим',
         keyH: 'Показать / скрыть панель',
+        keyS: 'Остановить свет и звук',
         clickBlank: 'Клик по фону',
         keyClick: 'Чистый режим показа',
         createdByAi: 'Создано с помощью ИИ',
@@ -1341,6 +1389,7 @@
         toastMicError: 'Не удалось открыть Микрофон/BlackHole. Разрешите доступ к микрофону.',
         toastDemoOff: 'Демо-режим выключен.',
         toastDemoOn: 'Запущено демо басов 128 BPM — попробуйте поменять цвета и края!',
+        toastStopped: 'Подсветка остановлена, аудио отключено.',
         toastPanelHidden: 'Нажмите H или коснитесь экрана, чтобы вернуть панель',
         toastFullscreenErr: 'Не удалось автоматически включить полный экран.'
       },
@@ -1357,6 +1406,7 @@
         tabAudio: 'التقاط صوت التبويب / الشاشة',
         micAudio: 'الميكروفون / BlackHole',
         demoMode: 'تجربة الإيقاع (Demo)',
+        stopAudio: 'إيقاف',
         inputDevice: 'جهاز الإدخال:',
         defaultDevicePrefix: 'مدخل صوت ',
         liveBass: 'مستوى البيس المباشر',
@@ -1398,6 +1448,7 @@
         shortcuts: 'اختصارات لوحة المفاتيح',
         keyF: 'تبديل ملء الشاشة',
         keyH: 'إظهار / إخفاء لوحة التحكم',
+        keyS: 'إيقاف الإضاءة والصوت',
         clickBlank: 'النقر على الخلفية',
         keyClick: 'وضع العرض النظيف',
         createdByAi: 'تم الإنشاء بواسطة الذكاء الاصطناعي',
@@ -1413,6 +1464,7 @@
         toastMicError: 'تعذر فتح الميكروفون/BlackHole. يرجى منح إذن الميكروفون.',
         toastDemoOff: 'تم إيقاف الوضع التجريبي.',
         toastDemoOn: 'جاري تشغيل تجربة البيس 128 BPM — جرّب تغيير الألوان والحواف!',
+        toastStopped: 'تم إيقاف الإضاءة وفصل الصوت.',
         toastPanelHidden: 'اضغط H أو المس الشاشة لإظهار لوحة التحكم مجدداً',
         toastFullscreenErr: 'تعذر تفعيل ملء الشاشة تلقائياً.'
       },
@@ -1429,6 +1481,7 @@
         tabAudio: 'टैब / स्क्रीन ऑडियो कैप्चर करें',
         micAudio: 'माइक्रोफ़ोन / BlackHole',
         demoMode: 'बीट टेस्ट (Demo)',
+        stopAudio: 'रोकें',
         inputDevice: 'इनपुट डिवाइस:',
         defaultDevicePrefix: 'ऑडियो इनपुट ',
         liveBass: 'लाइव बास स्तर',
@@ -1470,6 +1523,7 @@
         shortcuts: 'कीबोर्ड शॉर्टकट',
         keyF: 'पूर्ण स्क्रीन टॉगल करें',
         keyH: 'कंट्रोल पैनल दिखाएँ / छिपाएँ',
+        keyS: 'लाइट और ऑडियो रोकें',
         clickBlank: 'खाली जगह क्लिक',
         keyClick: 'क्लीन प्रेजेंटेशन मोड',
         createdByAi: 'AI द्वारा निर्मित',
@@ -1485,6 +1539,7 @@
         toastMicError: 'माइक्रोफ़ोन/BlackHole नहीं खुल सका। कृपया अनुमति दें।',
         toastDemoOff: 'डेमो मोड बंद किया गया।',
         toastDemoOn: '128 BPM बास डेमो चल रहा है — रंग और स्टाइल बदलकर देखें!',
+        toastStopped: 'लाइटिंग बंद कर दी गई और ऑडियो डिस्कनेक्ट हो गया।',
         toastPanelHidden: 'कंट्रोल वापस दिखाने के लिए H दबाएँ या स्क्रीन पर क्लिक करें',
         toastFullscreenErr: 'पूर्ण स्क्रीन अपने आप चालू नहीं हो सकी।'
       },
@@ -1501,6 +1556,7 @@
         tabAudio: 'จับเสียงจากแท็บ / หน้าจอ',
         micAudio: 'ไมโครโฟน / BlackHole',
         demoMode: 'ทดสอบจังหวะ (Demo)',
+        stopAudio: 'หยุด',
         inputDevice: 'อุปกรณ์รับเสียง:',
         defaultDevicePrefix: 'อุปกรณ์เสียง ',
         liveBass: 'ระดับเบสแบบเรียลไทม์',
@@ -1542,6 +1598,7 @@
         shortcuts: 'คีย์ลัด',
         keyF: 'เปิด / ปิดเต็มหน้าจอ',
         keyH: 'แสดง / ซ่อนแผงควบคุม',
+        keyS: 'หยุดไฟและตัดการเชื่อมต่อเสียง',
         clickBlank: 'คลิกพื้นที่ว่าง',
         keyClick: 'โหมดแสดงผลสะอาดตา',
         createdByAi: 'สร้างโดย AI',
@@ -1557,6 +1614,7 @@
         toastMicError: 'ไม่สามารถเปิดไมโครโฟน/BlackHole ได้ กรุณาอนุญาตสิทธิ์ไมโครโฟน',
         toastDemoOff: 'ปิดโหมดทดสอบแล้ว',
         toastDemoOn: 'กำลังทดสอบจังหวะเบส 128 BPM — ลองเปลี่ยนสีและรูปแบบขอบดูสิ!',
+        toastStopped: 'หยุดไฟกะพริบและตัดการเชื่อมต่อเสียงแล้ว',
         toastPanelHidden: 'กดปุ่ม H หรือแตะหน้าจอเพื่อแสดงแผงควบคุมอีกครั้ง',
         toastFullscreenErr: 'ไม่สามารถเปิดเต็มหน้าจออัตโนมัติได้'
       },
@@ -1573,6 +1631,7 @@
         tabAudio: 'Tangkap Audio Tab / Layar',
         micAudio: 'Mikrofon / BlackHole',
         demoMode: 'Uji Ketukan (Demo)',
+        stopAudio: 'Berhenti',
         inputDevice: 'Perangkat Input:',
         defaultDevicePrefix: 'Input Audio ',
         liveBass: 'Level Bass Langsung',
@@ -1614,6 +1673,7 @@
         shortcuts: 'Pintasan Keyboard',
         keyF: 'Aktifkan / keluar layar penuh',
         keyH: 'Tampilkan / sembunyikan panel',
+        keyS: 'Hentikan lampu & audio',
         clickBlank: 'Klik Area Kosong',
         keyClick: 'Mode presentasi bersih',
         createdByAi: 'Dibuat oleh AI',
@@ -1629,6 +1689,7 @@
         toastMicError: 'Tidak dapat membuka Mikrofon/BlackHole. Izinkan akses mikrofon.',
         toastDemoOff: 'Mode demo dimatikan.',
         toastDemoOn: 'Menjalankan Demo Bass 128 BPM — Coba ubah warna & gaya tepi!',
+        toastStopped: 'Lampu dihentikan dan audio terputus.',
         toastPanelHidden: 'Tekan H atau ketuk layar untuk menampilkan kontrol lagi',
         toastFullscreenErr: 'Tidak dapat masuk ke layar penuh secara otomatis.'
       }
@@ -1688,6 +1749,7 @@
       document.getElementById('txtTabAudio').textContent = t('tabAudio');
       document.getElementById('txtMicAudio').textContent = t('micAudio');
       document.getElementById('txtDemoMode').textContent = t('demoMode');
+      document.getElementById('txtStopAudio').textContent = t('stopAudio');
       document.getElementById('lblInputDevice').textContent = t('inputDevice');
       document.getElementById('lblLiveBass').textContent = t('liveBass');
       document.getElementById('lblThresholdShort').textContent = t('thresholdShort');
@@ -1733,6 +1795,7 @@
       document.getElementById('lblShortcuts').textContent = t('shortcuts');
       document.getElementById('txtKeyF').textContent = t('keyF');
       document.getElementById('txtKeyH').textContent = t('keyH');
+      document.getElementById('txtKeyS').textContent = t('keyS');
       document.getElementById('kbdClickBlank').textContent = t('clickBlank');
       document.getElementById('txtKeyClick').textContent = t('keyClick');
 
@@ -1799,6 +1862,7 @@
     const btnTabAudio = document.getElementById('btnTabAudio');
     const btnMicAudio = document.getElementById('btnMicAudio');
     const btnDemoMode = document.getElementById('btnDemoMode');
+    const btnStopAudio = document.getElementById('btnStopAudio');
     const demoDot = document.getElementById('demoDot');
 
     const deviceSelectWrap = document.getElementById('deviceSelectWrap');
@@ -1899,6 +1963,18 @@
     resizeCanvas();
 
     // --- 6. Xử lý âm thanh (Web Audio API) ---
+    function updateStopButtonUI() {
+      const isRunning = inputMode !== 'none';
+      btnStopAudio.disabled = !isRunning;
+      if (isRunning) {
+        btnStopAudio.className =
+          'px-3.5 py-2.5 rounded-xl bg-rose-600/90 hover:bg-rose-500 active:scale-[0.98] text-white border border-rose-400/40 shadow-[0_0_12px_rgba(225,29,72,0.35)] cursor-pointer transition text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5';
+      } else {
+        btnStopAudio.className =
+          'px-3.5 py-2.5 rounded-xl bg-zinc-900/70 text-zinc-500 border border-white/10 opacity-45 cursor-not-allowed transition text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5';
+      }
+    }
+
     function refreshStatusText() {
       statusDot.className = 'inline-block w-2 h-2 rounded-full shrink-0 ';
       if (currentStatusState === 'tab') {
@@ -1914,6 +1990,7 @@
         statusText.textContent = t('statusIdle');
         statusDot.className += 'bg-zinc-500';
       }
+      updateStopButtonUI();
     }
 
     function setStatusState(state, micLabel = '') {
@@ -1922,9 +1999,13 @@
       refreshStatusText();
     }
 
-    function stopCurrentAudio() {
+    function stopCurrentAudio(notifyUser = false) {
+      const wasActive = inputMode !== 'none';
       if (activeStream) {
-        activeStream.getTracks().forEach((track) => track.stop());
+        activeStream.getTracks().forEach((track) => {
+          track.onended = null;
+          track.stop();
+        });
         activeStream = null;
       }
       if (sourceNode) {
@@ -1932,8 +2013,18 @@
         sourceNode = null;
       }
       inputMode = 'none';
+      flashIntensity = 0;
       demoDot.classList.add('hidden');
+      deviceSelectWrap.classList.add('hidden');
+      bassMeterFill.style.width = '0%';
+      bassValueText.textContent = '0';
+      hitIndicator.classList.add('text-zinc-400', 'bg-black/50');
+      hitIndicator.classList.remove('text-black', 'bg-white');
       setStatusState('idle');
+
+      if (notifyUser && wasActive) {
+        showToast(t('toastStopped'), 'info');
+      }
     }
 
     function ensureAudioContext() {
@@ -1976,7 +2067,7 @@
           return;
         }
 
-        stopCurrentAudio();
+        stopCurrentAudio(false);
         ensureAudioContext();
 
         activeStream = new MediaStream(audioTracks);
@@ -1989,7 +2080,7 @@
         showToast(t('toastTabConnected'), 'success');
 
         audioTracks[0].onended = () => {
-          stopCurrentAudio();
+          stopCurrentAudio(false);
           showToast(t('toastTabStopped'), 'info');
         };
       } catch (err) {
@@ -2017,7 +2108,7 @@
 
         const stream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints });
 
-        stopCurrentAudio();
+        stopCurrentAudio(false);
         ensureAudioContext();
 
         activeStream = stream;
@@ -2056,10 +2147,10 @@
 
     function toggleDemoMode() {
       if (inputMode === 'demo') {
-        stopCurrentAudio();
+        stopCurrentAudio(false);
         showToast(t('toastDemoOff'), 'info');
       } else {
-        stopCurrentAudio();
+        stopCurrentAudio(false);
         inputMode = 'demo';
         deviceSelectWrap.classList.add('hidden');
         demoDot.classList.remove('hidden');
@@ -2304,6 +2395,7 @@
     btnTabAudio.addEventListener('click', startTabAudio);
     btnMicAudio.addEventListener('click', () => startMicAudio(audioDeviceSelect.value || null));
     btnDemoMode.addEventListener('click', toggleDemoMode);
+    btnStopAudio.addEventListener('click', () => stopCurrentAudio(true));
 
     audioDeviceSelect.addEventListener('change', (e) => {
       if (inputMode === 'mic') {
@@ -2493,6 +2585,9 @@
       } else if (e.key === 'h' || e.key === 'H' || e.code === 'Space') {
         e.preventDefault();
         setPanelHidden(!isPanelHidden);
+      } else if (e.key === 's' || e.key === 'S') {
+        e.preventDefault();
+        stopCurrentAudio(true);
       }
     });
 
