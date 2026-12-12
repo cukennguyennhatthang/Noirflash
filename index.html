@@ -4,8 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Noirflash — Đèn Chớp Theo Nhạc</title>
+  <!-- Favicon & App Icon (Logo hiển thị trên tab trình duyệt & màn hình chính) -->
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" sizes="96x96" href="data:image/png;base64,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" />
+  <link rel="shortcut icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+  </script>
   <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +37,13 @@
       scroll-behavior: smooth;
       background-color: #000000;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #f4f4f5;
+      color: #18181b;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        color: #f4f4f5;
+      }
     }
 
     body.presentation-mode {
@@ -55,7 +71,7 @@
       width: 100%;
       height: 6px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.15);
       outline: none;
       cursor: pointer;
     }
@@ -66,14 +82,26 @@
       width: 16px;
       height: 16px;
       border-radius: 9999px;
-      background: #ffffff;
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-      border: 2px solid #18181b;
+      background: #09090b;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+      border: 2px solid #ffffff;
       transition: transform 0.12s ease;
     }
 
     input[type="range"]::-webkit-slider-thumb:hover {
       transform: scale(1.18);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      input[type="range"] {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        background: #ffffff;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        border: 2px solid #18181b;
+      }
     }
 
     input[type="color"] {
@@ -94,8 +122,14 @@
     }
 
     input[type="color"]::-webkit-color-swatch {
-      border: 2px solid rgba(255, 255, 255, 0.35);
+      border: 2px solid rgba(0, 0, 0, 0.25);
       border-radius: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      input[type="color"]::-webkit-color-swatch {
+        border: 2px solid rgba(255, 255, 255, 0.35);
+      }
     }
 
     .custom-scroll::-webkit-scrollbar {
@@ -105,8 +139,14 @@
       background: transparent;
     }
     .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.2);
       border-radius: 9999px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .custom-scroll::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+      }
     }
 
     #controlPanel,
@@ -139,19 +179,19 @@
   >
     <div
       id="controlPanel"
-      class="pointer-events-auto w-full max-w-4xl rounded-2xl bg-zinc-950/80 backdrop-blur-xl border border-white/15 shadow-2xl p-4 sm:p-5"
+      class="pointer-events-auto w-full max-w-4xl rounded-2xl bg-white/90 dark:bg-zinc-950/80 backdrop-blur-xl border border-black/15 dark:border-white/15 shadow-2xl p-4 sm:p-5 text-zinc-900 dark:text-zinc-100"
     >
       <!-- Header: Tiêu đề + Trạng thái + Chọn ngôn ngữ + Nút tiện ích -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-white/10">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-black/10 dark:border-white/10">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-zinc-950 dark:bg-white/10 border border-black/15 dark:border-white/15 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
           </div>
           <div>
-            <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white">Noirflash</h1>
-            <div class="flex items-center gap-2 text-xs text-zinc-400">
+            <h1 class="text-sm sm:text-base font-semibold tracking-tight text-zinc-950 dark:text-white">Noirflash</h1>
+            <div class="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
               <span id="statusDot" class="inline-block w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
               <span id="statusText">Chưa kết nối âm thanh</span>
             </div>
@@ -161,65 +201,65 @@
         <!-- Bộ chọn Ngôn ngữ + Toàn màn hình + Ẩn bảng -->
         <div class="flex flex-wrap items-center gap-2">
           <div class="relative flex items-center">
-            <svg class="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg class="w-3.5 h-3.5 text-zinc-300 dark:text-zinc-400 absolute left-2.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
             </svg>
             <select
               id="langSelect"
               aria-label="Language"
-              class="bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl pl-8 pr-2.5 py-2 text-xs font-medium text-white focus:outline-none focus:border-white/40 cursor-pointer transition"
+              class="bg-zinc-950 hover:bg-zinc-800 dark:bg-white/10 dark:hover:bg-white/20 border border-zinc-950 dark:border-white/15 rounded-xl pl-8 pr-2.5 py-2 text-xs font-medium text-white focus:outline-none focus:border-zinc-700 dark:focus:border-white/40 cursor-pointer transition"
             >
-              <option value="vi" class="bg-zinc-900 text-white">🇻🇳 Tiếng Việt</option>
-              <option value="en" class="bg-zinc-900 text-white">🇺🇸 English</option>
-              <option value="zh" class="bg-zinc-900 text-white">🇨🇳 中文 (简体)</option>
-              <option value="zh-TW" class="bg-zinc-900 text-white">🇹🇼 中文 (繁體)</option>
-              <option value="ja" class="bg-zinc-900 text-white">🇯🇵 日本語</option>
-              <option value="ko" class="bg-zinc-900 text-white">🇰🇷 한국어</option>
-              <option value="es" class="bg-zinc-900 text-white">🇪🇸 Español</option>
-              <option value="fr" class="bg-zinc-900 text-white">🇫🇷 Français</option>
-              <option value="de" class="bg-zinc-900 text-white">🇩🇪 Deutsch</option>
-              <option value="pt" class="bg-zinc-900 text-white">🇧🇷 Português</option>
-              <option value="ru" class="bg-zinc-900 text-white">🇷🇺 Русский</option>
-              <option value="ar" class="bg-zinc-900 text-white">🇸🇦 العربية</option>
-              <option value="hi" class="bg-zinc-900 text-white">🇮🇳 हिन्दी</option>
-              <option value="th" class="bg-zinc-900 text-white">🇹🇭 ไทย</option>
-              <option value="id" class="bg-zinc-900 text-white">🇮🇩 Bahasa Indonesia</option>
+              <option value="vi" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇻🇳 Tiếng Việt</option>
+              <option value="en" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇺🇸 English</option>
+              <option value="zh" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇨🇳 中文 (简体)</option>
+              <option value="zh-TW" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇹🇼 中文 (繁體)</option>
+              <option value="ja" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇯🇵 日本語</option>
+              <option value="ko" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇰🇷 한국어</option>
+              <option value="es" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇪🇸 Español</option>
+              <option value="fr" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇫🇷 Français</option>
+              <option value="de" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇩🇪 Deutsch</option>
+              <option value="pt" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇧🇷 Português</option>
+              <option value="ru" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇷🇺 Русский</option>
+              <option value="ar" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇸🇦 العربية</option>
+              <option value="hi" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇮🇳 हिन्दी</option>
+              <option value="th" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇹🇭 ไทย</option>
+              <option value="id" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">🇮🇩 Bahasa Indonesia</option>
             </select>
           </div>
 
           <button
             id="btnFullscreen"
-            class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition text-xs font-medium text-white flex items-center gap-1.5 border border-white/10"
+            class="px-3 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white/10 dark:hover:bg-white/20 active:scale-95 transition text-xs font-medium text-white flex items-center gap-1.5 border border-zinc-950 dark:border-white/10"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
             </svg>
             <span id="txtFullscreen" class="hidden sm:inline">Toàn màn hình</span>
-            <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-black/40 text-zinc-300 border border-white/10">F</kbd>
+            <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-white/15 dark:bg-black/40 text-zinc-200 dark:text-zinc-300 border border-white/15 dark:border-white/10">F</kbd>
           </button>
 
           <button
             id="btnHidePanel"
-            class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition text-xs font-medium text-white flex items-center gap-1.5 border border-white/10"
+            class="px-3 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white/10 dark:hover:bg-white/20 active:scale-95 transition text-xs font-medium text-white flex items-center gap-1.5 border border-zinc-950 dark:border-white/10"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
             </svg>
             <span id="txtHidePanel">Ẩn bảng</span>
-            <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-black/40 text-zinc-300 border border-white/10">H</kbd>
+            <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-white/15 dark:bg-black/40 text-zinc-200 dark:text-zinc-300 border border-white/15 dark:border-white/10">H</kbd>
           </button>
         </div>
       </div>
 
       <!-- Hàng 1: Nguồn âm thanh + Thanh đo Bass trực tiếp -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 py-4 border-b border-white/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 py-4 border-b border-black/10 dark:border-white/10">
         <!-- Chọn nguồn âm thanh -->
         <div class="lg:col-span-7 flex flex-col gap-2.5">
-          <span id="lblAudioSource" class="text-xs font-medium uppercase tracking-wider text-zinc-400">Nguồn âm thanh</span>
+          <span id="lblAudioSource" class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Nguồn âm thanh</span>
           <div class="flex flex-wrap gap-2">
             <button
               id="btnTabAudio"
-              class="flex-1 min-w-[155px] px-3.5 py-2.5 rounded-xl bg-white text-black hover:bg-zinc-200 active:scale-[0.98] transition text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm"
+              class="flex-1 min-w-[155px] px-3.5 py-2.5 rounded-xl bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 active:scale-[0.98] transition text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm"
             >
               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -229,7 +269,7 @@
 
             <button
               id="btnMicAudio"
-              class="flex-1 min-w-[130px] px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.98] transition text-xs sm:text-sm font-medium text-white border border-white/10 flex items-center justify-center gap-2"
+              class="flex-1 min-w-[130px] px-3.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 active:scale-[0.98] transition text-xs sm:text-sm font-medium text-white border border-black/15 dark:border-white/10 flex items-center justify-center gap-2"
             >
               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
@@ -239,7 +279,7 @@
 
             <button
               id="btnDemoMode"
-              class="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.98] transition text-xs sm:text-sm font-medium text-white border border-white/10 flex items-center justify-center gap-2"
+              class="px-3.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 active:scale-[0.98] transition text-xs sm:text-sm font-medium text-white border border-black/15 dark:border-white/10 flex items-center justify-center gap-2"
             >
               <span id="demoDot" class="w-2 h-2 rounded-full bg-emerald-400 hidden"></span>
               <span id="txtDemoMode">Chạy thử nhịp (Demo)</span>
@@ -248,22 +288,22 @@
             <button
               id="btnStopAudio"
               disabled
-              class="px-3.5 py-2.5 rounded-xl bg-zinc-900/70 text-zinc-500 border border-white/10 opacity-45 cursor-not-allowed transition text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5"
+              class="px-3.5 py-2.5 rounded-xl bg-zinc-200 dark:bg-zinc-900/70 text-zinc-500 border border-black/10 dark:border-white/10 opacity-55 dark:opacity-45 cursor-not-allowed transition text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5"
             >
               <svg class="w-3.5 h-3.5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="5" y="5" width="14" height="14" rx="2.5" />
               </svg>
               <span id="txtStopAudio">Dừng</span>
-              <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-black/30 text-current border border-current/20">S</kbd>
+              <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-black/10 dark:bg-black/30 text-current border border-current/20">S</kbd>
             </button>
           </div>
 
           <!-- Dropdown chọn thiết bị Micro / BlackHole -->
           <div id="deviceSelectWrap" class="hidden flex items-center gap-2 mt-0.5">
-            <label id="lblInputDevice" for="audioDeviceSelect" class="text-xs text-zinc-400 shrink-0">Thiết bị đầu vào:</label>
+            <label id="lblInputDevice" for="audioDeviceSelect" class="text-xs text-zinc-600 dark:text-zinc-400 shrink-0">Thiết bị đầu vào:</label>
             <select
               id="audioDeviceSelect"
-              class="flex-1 bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-white/40"
+              class="flex-1 bg-zinc-100 dark:bg-zinc-900 border border-black/15 dark:border-white/15 rounded-xl px-3 py-1.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-black/40 dark:focus:border-white/40"
             ></select>
           </div>
         </div>
@@ -271,13 +311,13 @@
         <!-- Thanh đo Bass trực tiếp + vạch Ngưỡng -->
         <div class="lg:col-span-5 flex flex-col justify-between gap-2">
           <div class="flex items-center justify-between text-xs">
-            <span id="lblLiveBass" class="font-medium uppercase tracking-wider text-zinc-400">Nhịp Bass thực tế</span>
-            <span class="text-zinc-300 font-mono"><span id="bassValueText">0</span>% / <span id="lblThresholdShort">Ngưỡng</span> <span id="thresholdBadge">45</span>%</span>
+            <span id="lblLiveBass" class="font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Nhịp Bass thực tế</span>
+            <span class="text-zinc-700 dark:text-zinc-300 font-mono"><span id="bassValueText">0</span>% / <span id="lblThresholdShort">Ngưỡng</span> <span id="thresholdBadge">45</span>%</span>
           </div>
 
           <div
             id="bassMeterTrack"
-            class="relative h-8 rounded-xl bg-zinc-900 border border-white/15 overflow-hidden cursor-ew-resize"
+            class="relative h-8 rounded-xl bg-zinc-200/90 dark:bg-zinc-900 border border-black/15 dark:border-white/15 overflow-hidden cursor-ew-resize"
           >
             <div
               id="bassMeterFill"
@@ -285,30 +325,30 @@
             ></div>
             <div
               id="thresholdMarker"
-              class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_8px_#fff] pointer-events-none"
+              class="absolute top-0 bottom-0 w-0.5 bg-zinc-950 dark:bg-white shadow-[0_0_6px_rgba(0,0,0,0.45)] dark:shadow-[0_0_8px_#fff] pointer-events-none"
               style="left: 45%;"
             >
-              <div class="w-2.5 h-2.5 rounded-full bg-white -translate-x-[4px] -translate-y-0.5 shadow"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-zinc-950 dark:bg-white -translate-x-[4px] -translate-y-0.5 shadow"></div>
             </div>
             <div
               id="hitIndicator"
-              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-black/50 text-zinc-400 transition-colors"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/85 text-zinc-600 dark:bg-black/50 dark:text-zinc-400 transition-colors"
             >
               CHỚP
             </div>
           </div>
 
-          <p id="txtMeterTip" class="text-[11px] text-zinc-400 leading-snug">
+          <p id="txtMeterTip" class="text-[11px] text-zinc-600 dark:text-zinc-400 leading-snug">
             Mẹo: Kéo vạch trắng trên thanh đo sao cho chỉ khi tiếng trống/bass đập mạnh mới vượt qua vạch.
           </p>
         </div>
       </div>
 
       <!-- Hàng 2: Kiểu chớp + Tùy chỉnh tất cả màu -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 py-4 border-b border-white/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 py-4 border-b border-black/10 dark:border-white/10">
         <!-- Kiểu chớp -->
         <div class="lg:col-span-5 flex flex-col gap-2.5">
-          <span id="lblLightingStyle" class="text-xs font-medium uppercase tracking-wider text-zinc-400">Kiểu chớp đèn</span>
+          <span id="lblLightingStyle" class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Kiểu chớp đèn</span>
           <div class="grid grid-cols-2 gap-2" id="styleSelector">
             <button data-style="edges-lr" class="style-btn px-3 py-2.5 rounded-xl text-xs font-medium border transition text-left flex items-center gap-2">
               <span class="w-4 h-4 rounded border border-current flex justify-between p-0.5 shrink-0"><span class="w-1 h-full bg-current rounded-sm"></span><span class="w-1 h-full bg-current rounded-sm"></span></span>
@@ -332,14 +372,14 @@
         <!-- Tùy chỉnh màu sắc -->
         <div class="lg:col-span-7 flex flex-col gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="lblColorCustom" class="text-xs font-medium uppercase tracking-wider text-zinc-400">Tùy chỉnh màu sắc</span>
+            <span id="lblColorCustom" class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Tùy chỉnh màu sắc</span>
             <div class="flex items-center gap-4">
-              <label id="dualColorLabel" class="flex items-center gap-2 text-xs text-zinc-200 cursor-pointer">
-                <input id="chkDualColor" type="checkbox" class="w-4 h-4 rounded accent-white cursor-pointer" />
+              <label id="dualColorLabel" class="flex items-center gap-2 text-xs text-zinc-800 dark:text-zinc-200 cursor-pointer">
+                <input id="chkDualColor" type="checkbox" class="w-4 h-4 rounded accent-zinc-950 dark:accent-white cursor-pointer" />
                 <span id="txtDualColor">Chế độ 2 màu</span>
               </label>
-              <label class="flex items-center gap-2 text-xs text-zinc-200 cursor-pointer">
-                <input id="chkAutoRgb" type="checkbox" class="w-4 h-4 rounded accent-white cursor-pointer" />
+              <label class="flex items-center gap-2 text-xs text-zinc-800 dark:text-zinc-200 cursor-pointer">
+                <input id="chkAutoRgb" type="checkbox" class="w-4 h-4 rounded accent-zinc-950 dark:accent-white cursor-pointer" />
                 <span id="txtAutoRgb">Tự đổi màu theo bass</span>
               </label>
             </div>
@@ -350,29 +390,29 @@
             <div class="flex items-center gap-2">
               <input id="colorFlash1" type="color" value="#ffffff" />
               <div class="text-xs">
-                <div id="txtFlashColor" class="text-zinc-200 font-medium">Màu chớp</div>
-                <div id="colorFlash1Hex" class="text-[10px] font-mono text-zinc-400 uppercase">#FFFFFF</div>
+                <div id="txtFlashColor" class="text-zinc-800 dark:text-zinc-200 font-medium">Màu chớp</div>
+                <div id="colorFlash1Hex" class="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 uppercase">#FFFFFF</div>
               </div>
             </div>
 
-            <div id="colorFlash2Wrap" class="hidden flex items-center gap-2 pl-2 border-l border-white/15">
+            <div id="colorFlash2Wrap" class="hidden flex items-center gap-2 pl-2 border-l border-black/15 dark:border-white/15">
               <input id="colorFlash2" type="color" value="#00f0ff" />
               <div class="text-xs">
-                <div id="txtEdgeColor2" class="text-zinc-200 font-medium">Màu viền 2</div>
-                <div id="colorFlash2Hex" class="text-[10px] font-mono text-zinc-400 uppercase">#00F0FF</div>
+                <div id="txtEdgeColor2" class="text-zinc-800 dark:text-zinc-200 font-medium">Màu viền 2</div>
+                <div id="colorFlash2Hex" class="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 uppercase">#00F0FF</div>
               </div>
             </div>
 
             <!-- Bảng màu nhanh cho màu chớp -->
             <div class="flex items-center flex-wrap gap-1.5 ml-auto" id="flashSwatches">
-              <button data-color="#ffffff" class="w-6 h-6 rounded-full border border-white/40 hover:scale-110 transition" style="background:#ffffff"></button>
-              <button data-color="#ff1e42" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#ff1e42"></button>
-              <button data-color="#2563eb" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#2563eb"></button>
-              <button data-color="#00f0ff" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#00f0ff"></button>
-              <button data-color="#a855f7" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#a855f7"></button>
-              <button data-color="#ec4899" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#ec4899"></button>
-              <button data-color="#facc15" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#facc15"></button>
-              <button data-color="#22c55e" class="w-6 h-6 rounded-full border border-white/25 hover:scale-110 transition" style="background:#22c55e"></button>
+              <button data-color="#ffffff" class="w-6 h-6 rounded-full border border-black/30 dark:border-white/40 hover:scale-110 transition" style="background:#ffffff"></button>
+              <button data-color="#ff1e42" class="w-6 h-6 rounded-full border border-black/15 dark:border-white/25 hover:scale-110 transition" style="background:#ff1e42"></button>
+              <button data-color="#2563eb" class="w-6 h-6 rounded-full border border-black/15 dark:border-white/25 hover:scale-110 transition" style="background:#2563eb"></button>
+              <button data-color="#00f0ff" class="w-6 h-6 rounded-full border border-black/15 dark:border-white/25 hover:scale-110 transition" style="background:#00f0ff"></button>
+              <button data-color="#a855f7" class="w-6 h-6 rounded-full border border-black/15 dark:border-white/25 hover:scale-110 transition" style="background:#a855f7"></button>
+              <button data-color="#ec4899" class="w-6 h-6 rounded-full border border-black/15 dark:border-white/25 hover:scale-110 transition" style="background:#ec4899"></button>
+              <button data-color="#facc15" class="w-6 h-6 rounded-full border border-black/15 dark:border-white/25 hover:scale-110 transition" style="background:#facc15"></button>
+              <button data-color="#22c55e" class="w-6 h-6 rounded-full border border-black/15 dark:border-white/25 hover:scale-110 transition" style="background:#22c55e"></button>
             </div>
           </div>
 
@@ -381,15 +421,15 @@
             <div class="flex items-center gap-2">
               <input id="colorBg" type="color" value="#000000" />
               <div class="text-xs">
-                <div id="txtBgColor" class="text-zinc-200 font-medium">Màu nền</div>
-                <div id="colorBgHex" class="text-[10px] font-mono text-zinc-400 uppercase">#000000</div>
+                <div id="txtBgColor" class="text-zinc-800 dark:text-zinc-200 font-medium">Màu nền</div>
+                <div id="colorBgHex" class="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 uppercase">#000000</div>
               </div>
             </div>
 
             <div class="flex items-center flex-wrap gap-1.5 ml-auto" id="bgSwatches">
-              <button id="bgBtnBlack" data-bg="#000000" class="px-2.5 py-1 rounded-lg text-[11px] bg-black border border-white/25 hover:border-white/60 transition text-zinc-200">Đen</button>
-              <button id="bgBtnGray" data-bg="#111827" class="px-2.5 py-1 rounded-lg text-[11px] bg-[#111827] border border-white/20 hover:border-white/60 transition text-zinc-200">Xám đậm</button>
-              <button id="bgBtnNavy" data-bg="#050b1f" class="px-2.5 py-1 rounded-lg text-[11px] bg-[#050b1f] border border-white/20 hover:border-white/60 transition text-zinc-200">Xanh đêm</button>
+              <button id="bgBtnBlack" data-bg="#000000" class="px-2.5 py-1 rounded-lg text-[11px] bg-black border border-black/25 dark:border-white/25 hover:border-black/60 dark:hover:border-white/60 transition text-zinc-200">Đen</button>
+              <button id="bgBtnGray" data-bg="#111827" class="px-2.5 py-1 rounded-lg text-[11px] bg-[#111827] border border-black/20 dark:border-white/20 hover:border-black/60 dark:hover:border-white/60 transition text-zinc-200">Xám đậm</button>
+              <button id="bgBtnNavy" data-bg="#050b1f" class="px-2.5 py-1 rounded-lg text-[11px] bg-[#050b1f] border border-black/20 dark:border-white/20 hover:border-black/60 dark:hover:border-white/60 transition text-zinc-200">Xanh đêm</button>
               <button id="bgBtnWhite" data-bg="#ffffff" class="px-2.5 py-1 rounded-lg text-[11px] bg-white border border-zinc-400 hover:opacity-90 transition text-black font-medium">Trắng</button>
             </div>
           </div>
@@ -400,40 +440,40 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 pt-4">
         <div class="flex flex-col gap-1.5">
           <div class="flex justify-between text-xs">
-            <label id="lblThreshold" for="sliderThreshold" class="text-zinc-300">Ngưỡng Bass</label>
-            <span id="valThreshold" class="font-mono text-zinc-400">45%</span>
+            <label id="lblThreshold" for="sliderThreshold" class="text-zinc-700 dark:text-zinc-300">Ngưỡng Bass</label>
+            <span id="valThreshold" class="font-mono text-zinc-500 dark:text-zinc-400">45%</span>
           </div>
           <input id="sliderThreshold" type="range" min="0" max="100" step="1" value="45" />
         </div>
 
         <div class="flex flex-col gap-1.5">
           <div class="flex justify-between text-xs">
-            <label id="lblGain" for="sliderGain" class="text-zinc-300">Độ nhạy</label>
-            <span id="valGain" class="font-mono text-zinc-400">1.5x</span>
+            <label id="lblGain" for="sliderGain" class="text-zinc-700 dark:text-zinc-300">Độ nhạy</label>
+            <span id="valGain" class="font-mono text-zinc-500 dark:text-zinc-400">1.5x</span>
           </div>
           <input id="sliderGain" type="range" min="0.5" max="4.0" step="0.1" value="1.5" />
         </div>
 
         <div class="flex flex-col gap-1.5">
           <div class="flex justify-between text-xs">
-            <label id="lblDecay" for="sliderDecay" class="text-zinc-300">Độ mượt tắt đèn</label>
-            <span id="valDecay" class="font-mono text-zinc-400">0.84</span>
+            <label id="lblDecay" for="sliderDecay" class="text-zinc-700 dark:text-zinc-300">Độ mượt tắt đèn</label>
+            <span id="valDecay" class="font-mono text-zinc-500 dark:text-zinc-400">0.84</span>
           </div>
           <input id="sliderDecay" type="range" min="0.55" max="0.96" step="0.01" value="0.84" />
         </div>
 
         <div id="edgeWidthWrap" class="flex flex-col gap-1.5 transition-opacity">
           <div class="flex justify-between text-xs">
-            <label id="lblEdgeWidth" for="sliderEdgeWidth" class="text-zinc-300">Độ rộng viền</label>
-            <span id="valEdgeWidth" class="font-mono text-zinc-400">18%</span>
+            <label id="lblEdgeWidth" for="sliderEdgeWidth" class="text-zinc-700 dark:text-zinc-300">Độ rộng viền</label>
+            <span id="valEdgeWidth" class="font-mono text-zinc-500 dark:text-zinc-400">18%</span>
           </div>
           <input id="sliderEdgeWidth" type="range" min="5" max="50" step="1" value="18" />
         </div>
 
         <div class="flex flex-col gap-1.5">
           <div class="flex justify-between text-xs">
-            <label id="lblBrightness" for="sliderBrightness" class="text-zinc-300">Độ sáng tối đa</label>
-            <span id="valBrightness" class="font-mono text-zinc-400">100%</span>
+            <label id="lblBrightness" for="sliderBrightness" class="text-zinc-700 dark:text-zinc-300">Độ sáng tối đa</label>
+            <span id="valBrightness" class="font-mono text-zinc-500 dark:text-zinc-400">100%</span>
           </div>
           <input id="sliderBrightness" type="range" min="10" max="100" step="1" value="100" />
         </div>
@@ -444,7 +484,7 @@
     <button
       id="scrollHintBtn"
       type="button"
-      class="pointer-events-auto mt-3 px-4 py-1.5 rounded-full bg-zinc-950/70 hover:bg-zinc-900/90 backdrop-blur-md border border-white/10 text-xs text-zinc-300 hover:text-white transition flex items-center gap-1.5 shadow-lg"
+      class="pointer-events-auto mt-3 px-4 py-1.5 rounded-full bg-white/90 hover:bg-white dark:bg-zinc-950/70 dark:hover:bg-zinc-900/90 backdrop-blur-md border border-black/15 dark:border-white/10 text-xs text-zinc-700 hover:text-black dark:text-zinc-300 dark:hover:text-white transition flex items-center gap-1.5 shadow-lg"
     >
       <span id="txtScrollHint">Lướt xuống để xem giới thiệu</span>
       <span class="inline-block animate-bounce">↓</span>
@@ -456,91 +496,91 @@
     id="aboutSection"
     class="relative z-20 w-full max-w-4xl mx-auto px-4 pt-12 pb-16"
   >
-    <div class="rounded-2xl bg-zinc-950/80 backdrop-blur-xl border border-white/15 shadow-2xl p-6 sm:p-8 flex flex-col gap-8">
+    <div class="rounded-2xl bg-white/90 dark:bg-zinc-950/80 backdrop-blur-xl border border-black/15 dark:border-white/15 shadow-2xl p-6 sm:p-8 flex flex-col gap-8 text-zinc-900 dark:text-zinc-100">
       <!-- Khối Giới thiệu -->
       <div class="flex flex-col gap-3">
-        <div id="badgeAbout" class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium uppercase tracking-wider text-zinc-200">
+        <div id="badgeAbout" class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-black/10 dark:bg-white/10 border border-black/10 dark:border-white/15 text-[11px] font-medium uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
           Giới thiệu
         </div>
-        <h2 id="txtAboutTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+        <h2 id="txtAboutTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
           Giới thiệu về Noirflash
         </h2>
-        <p id="txtAboutDesc" class="text-sm text-zinc-300 leading-relaxed">
+        <p id="txtAboutDesc" class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
           Noirflash là ứng dụng web nhẹ nhàng biến màn hình laptop hoặc MacBook của bạn thành hệ thống đèn chớp phản ứng theo nhịp bass thời gian thực. Đặc biệt tối ưu cho setup 2 màn hình: mở nhạc ở màn hình phụ và trình chiếu ánh sáng chớp sạch 100% trên màn hình chính mà không cần cài đặt phần mềm nặng máy.
         </p>
       </div>
 
       <!-- Lưới 4 tính năng nổi bật -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex flex-col gap-1.5">
-          <h3 id="txtFeat1Title" class="text-sm font-semibold text-white">Bắt nhạc trực tiếp, không cần cài app</h3>
-          <p id="txtFeat1Desc" class="text-xs text-zinc-400 leading-relaxed">
+        <div class="p-4 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 flex flex-col gap-1.5">
+          <h3 id="txtFeat1Title" class="text-sm font-semibold text-zinc-950 dark:text-white">Bắt nhạc trực tiếp, không cần cài app</h3>
+          <p id="txtFeat1Desc" class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Hỗ trợ thu âm thanh trực tiếp từ Tab trình duyệt, Micro hoặc driver ảo BlackHole trên macOS, kèm chế độ Demo 128 BPM để thử đèn ngay.
           </p>
         </div>
 
-        <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex flex-col gap-1.5">
-          <h3 id="txtFeat2Title" class="text-sm font-semibold text-white">Tùy biến toàn bộ màu sắc &amp; kiểu viền</h3>
-          <p id="txtFeat2Desc" class="text-xs text-zinc-400 leading-relaxed">
+        <div class="p-4 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 flex flex-col gap-1.5">
+          <h3 id="txtFeat2Title" class="text-sm font-semibold text-zinc-950 dark:text-white">Tùy biến toàn bộ màu sắc &amp; kiểu viền</h3>
+          <p id="txtFeat2Desc" class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Chọn tự do mọi màu chớp, màu nền, bật chế độ 2 màu đối xứng, tự đổi màu RGB theo nhịp bass và chuyển đổi linh hoạt giữa 4 kiểu chớp.
           </p>
         </div>
 
-        <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex flex-col gap-1.5">
-          <h3 id="txtFeat3Title" class="text-sm font-semibold text-white">Toàn màn hình siêu gọn &amp; tự lưu cấu hình</h3>
-          <p id="txtFeat3Desc" class="text-xs text-zinc-400 leading-relaxed">
+        <div class="p-4 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 flex flex-col gap-1.5">
+          <h3 id="txtFeat3Title" class="text-sm font-semibold text-zinc-950 dark:text-white">Toàn màn hình siêu gọn &amp; tự lưu cấu hình</h3>
+          <p id="txtFeat3Desc" class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Ẩn sạch giao diện và con trỏ chuột chỉ bằng một phím bấm. Mọi thiết lập màu sắc, ngưỡng bass và độ nhạy đều được tự động ghi nhớ.
           </p>
         </div>
 
-        <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex flex-col gap-1.5">
-          <h3 id="txtFeat4Title" class="text-sm font-semibold text-white">Mẹo chỉnh dịu mắt cho phòng tối</h3>
-          <p id="txtFeat4Desc" class="text-xs text-zinc-400 leading-relaxed">
+        <div class="p-4 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 flex flex-col gap-1.5">
+          <h3 id="txtFeat4Title" class="text-sm font-semibold text-zinc-950 dark:text-white">Mẹo chỉnh dịu mắt cho phòng tối</h3>
+          <p id="txtFeat4Desc" class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Giảm Độ sáng tối đa xuống 50–70%, tăng Độ mượt tắt đèn lên 0.88–0.94 và ưu tiên kiểu 2 viền để ánh sáng tỏa êm, dễ chịu khi nghe lâu.
           </p>
         </div>
       </div>
 
       <!-- Bảng tóm tắt phím tắt nhanh -->
-      <div class="p-4 rounded-xl bg-black/40 border border-white/10 flex flex-col gap-3">
-        <span id="lblShortcuts" class="text-xs font-medium uppercase tracking-wider text-zinc-400">Phím tắt nhanh</span>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-zinc-300">
+      <div class="p-4 rounded-xl bg-black/[0.04] dark:bg-black/40 border border-black/10 dark:border-white/10 flex flex-col gap-3">
+        <span id="lblShortcuts" class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Phím tắt nhanh</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-zinc-700 dark:text-zinc-300">
           <div class="flex items-center gap-2">
-            <kbd class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">F</kbd>
+            <kbd class="px-2 py-1 rounded-lg bg-zinc-950 dark:bg-white/10 border border-zinc-950 dark:border-white/15 font-mono text-white">F</kbd>
             <span id="txtKeyF">Bật / tắt toàn màn hình</span>
           </div>
           <div class="flex items-center gap-2">
-            <kbd class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">H</kbd>
+            <kbd class="px-2 py-1 rounded-lg bg-zinc-950 dark:bg-white/10 border border-zinc-950 dark:border-white/15 font-mono text-white">H</kbd>
             <span class="text-zinc-500">/</span>
-            <kbd class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">Space</kbd>
+            <kbd class="px-2 py-1 rounded-lg bg-zinc-950 dark:bg-white/10 border border-zinc-950 dark:border-white/15 font-mono text-white">Space</kbd>
             <span id="txtKeyH">Ẩn / hiện bảng chỉnh</span>
           </div>
           <div class="flex items-center gap-2">
-            <kbd class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">S</kbd>
+            <kbd class="px-2 py-1 rounded-lg bg-zinc-950 dark:bg-white/10 border border-zinc-950 dark:border-white/15 font-mono text-white">S</kbd>
             <span id="txtKeyS">Dừng đèn &amp; ngắt âm thanh</span>
           </div>
           <div class="flex items-center gap-2">
-            <kbd id="kbdClickBlank" class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-white">Click trống</kbd>
+            <kbd id="kbdClickBlank" class="px-2 py-1 rounded-lg bg-zinc-950 dark:bg-white/10 border border-zinc-950 dark:border-white/15 font-mono text-white">Click trống</kbd>
             <span id="txtKeyClick">Trình chiếu sạch</span>
           </div>
         </div>
       </div>
 
       <!-- Chân trang (Footer) -->
-      <footer class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer class="pt-6 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-xs sm:text-sm">
-          <span id="txtCreatedByAi" class="px-3 py-1 rounded-full bg-white text-black font-semibold text-xs shadow-sm">
+          <span id="txtCreatedByAi" class="px-3 py-1 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-black font-semibold text-xs shadow-sm">
             Được tạo bởi AI
           </span>
-          <span class="text-zinc-300 font-medium">
-            <span id="txtAuthorLabel">Tác giả:</span> <strong class="text-white">NNTW</strong>
+          <span class="text-zinc-700 dark:text-zinc-300 font-medium">
+            <span id="txtAuthorLabel">Tác giả:</span> <strong class="text-zinc-950 dark:text-white">NNTW</strong>
           </span>
-          <span class="text-zinc-600 hidden sm:inline">•</span>
+          <span class="text-zinc-400 dark:text-zinc-600 hidden sm:inline">•</span>
           <a
             href="https://www.tiktok.com/@nnt.nw"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium transition"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 dark:bg-white/10 dark:hover:bg-white/20 border border-zinc-950 dark:border-white/15 text-white font-medium transition"
           >
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
@@ -552,7 +592,7 @@
         <button
           id="btnBackToTop"
           type="button"
-          class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 border border-white/10 text-xs font-medium text-zinc-200 hover:text-white transition shrink-0"
+          class="px-3.5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white/10 dark:hover:bg-white/20 active:scale-95 border border-zinc-950 dark:border-white/10 text-xs font-medium text-white dark:text-zinc-200 dark:hover:text-white transition shrink-0"
         >
           ↑ Quay lại sân khấu đèn
         </button>
@@ -1927,10 +1967,10 @@
       const toast = document.createElement('div');
       const colorClass =
         type === 'error'
-          ? 'bg-rose-950/90 border-rose-500/40 text-rose-100'
+          ? 'bg-rose-50/95 border-rose-300 text-rose-900 dark:bg-rose-950/90 dark:border-rose-500/40 dark:text-rose-100'
           : type === 'success'
-          ? 'bg-emerald-950/90 border-emerald-500/40 text-emerald-100'
-          : 'bg-zinc-900/90 border-white/15 text-zinc-100';
+          ? 'bg-emerald-50/95 border-emerald-300 text-emerald-900 dark:bg-emerald-950/90 dark:border-emerald-500/40 dark:text-emerald-100'
+          : 'bg-white/95 border-black/15 text-zinc-900 dark:bg-zinc-900/90 dark:border-white/15 dark:text-zinc-100';
 
       toast.className = `px-4 py-2.5 rounded-xl border backdrop-blur-md shadow-xl text-xs sm:text-sm font-medium text-center transition-all duration-300 opacity-0 -translate-y-2 ${colorClass}`;
       toast.textContent = message;
@@ -1963,6 +2003,12 @@
     resizeCanvas();
 
     // --- 6. Xử lý âm thanh (Web Audio API) ---
+    function setHitIndicatorState(isActive) {
+      hitIndicator.className = isActive
+        ? 'absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-zinc-950 text-white dark:bg-white dark:text-black transition-colors'
+        : 'absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/85 text-zinc-600 dark:bg-black/50 dark:text-zinc-400 transition-colors';
+    }
+
     function updateStopButtonUI() {
       const isRunning = inputMode !== 'none';
       btnStopAudio.disabled = !isRunning;
@@ -1971,7 +2017,7 @@
           'px-3.5 py-2.5 rounded-xl bg-rose-600/90 hover:bg-rose-500 active:scale-[0.98] text-white border border-rose-400/40 shadow-[0_0_12px_rgba(225,29,72,0.35)] cursor-pointer transition text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5';
       } else {
         btnStopAudio.className =
-          'px-3.5 py-2.5 rounded-xl bg-zinc-900/70 text-zinc-500 border border-white/10 opacity-45 cursor-not-allowed transition text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5';
+          'px-3.5 py-2.5 rounded-xl bg-zinc-200 dark:bg-zinc-900/70 text-zinc-500 border border-black/10 dark:border-white/10 opacity-55 dark:opacity-45 cursor-not-allowed transition text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5';
       }
     }
 
@@ -2018,8 +2064,7 @@
       deviceSelectWrap.classList.add('hidden');
       bassMeterFill.style.width = '0%';
       bassValueText.textContent = '0';
-      hitIndicator.classList.add('text-zinc-400', 'bg-black/50');
-      hitIndicator.classList.remove('text-black', 'bg-white');
+      setHitIndicatorState(false);
       setStatusState('idle');
 
       if (notifyUser && wasActive) {
@@ -2233,16 +2278,14 @@
         }
 
         if (!isPanelHidden) {
-          hitIndicator.classList.remove('text-zinc-400', 'bg-black/50');
-          hitIndicator.classList.add('text-black', 'bg-white');
+          setHitIndicatorState(true);
         }
       } else {
         flashIntensity *= config.decay;
         if (flashIntensity < 0.004) flashIntensity = 0;
 
         if (!isPanelHidden) {
-          hitIndicator.classList.add('text-zinc-400', 'bg-black/50');
-          hitIndicator.classList.remove('text-black', 'bg-white');
+          setHitIndicatorState(false);
         }
       }
 
@@ -2347,8 +2390,8 @@
         const active = btn.dataset.style === config.style;
         btn.className = `style-btn px-3 py-2.5 rounded-xl text-xs font-medium border transition text-left flex items-center gap-2 ${
           active
-            ? 'bg-white text-black border-white shadow-sm'
-            : 'bg-zinc-900/70 text-zinc-300 border-white/10 hover:bg-zinc-800'
+            ? 'bg-zinc-950 text-white border-zinc-950 shadow-sm dark:bg-white dark:text-black dark:border-white'
+            : 'bg-black/[0.06] text-zinc-800 border-black/15 hover:bg-black/10 dark:bg-zinc-900/70 dark:text-zinc-300 dark:border-white/10 dark:hover:bg-zinc-800'
         }`;
       });
 
